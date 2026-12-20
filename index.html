@@ -181,6 +181,31 @@ body.lenda .hero{background:radial-gradient(900px 500px at 75% 40%,rgba(242,183,
  <div class="hs rv" id="hs"></div>
 </div></section>
 
+<!-- APP: download pro PC -->
+<style>
+.appx{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.appx .opt{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.appx .opt .hud{font-size:20px;color:#7dffa7}
+.appx .opt h3{font-size:21px}
+.appx .opt p{color:var(--mut);margin:0 0 6px;font-size:15px}
+.appx .opt ol{margin:0 0 8px;padding-left:20px;color:var(--mut);font-size:14px;line-height:1.6}
+.appx .opt .btn{margin-top:auto;align-self:flex-start}
+.appx .opt small{font:18px var(--hud);color:#6d6480}
+.in-app #app{display:none}
+@media(max-width:760px){.appx{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="app"><div class="w">
+ <div class="sh rv"><span class="hud">// LEVE PRA CASA</span><h2>Vortex Games no seu PC</h2><p>Os mesmos jogos, numa janela própria, com ícone na Área de Trabalho e funcionando sem internet.</p></div>
+ <div class="appx">
+  <div class="opt rv"><span class="hud">WINDOWS · PROGRAMA</span><h3>Baixar o app (.exe)</h3><p>Funciona sem navegador nenhum. Tudo vem dentro: os 5 jogos, as músicas do VS Levi e o site.</p>
+   <ol><li>Baixe e extraia o arquivo .zip</li><li>Abra a pasta <b>Vortex Games</b> e dê dois cliques em <b>Vortex Games.exe</b></li><li>Se o Windows avisar, clique em <b>Mais informações → Executar assim mesmo</b></li></ol>
+   <a class="btn" id="dlapp" href="#app">⬇ Baixar pra Windows</a><small>~120 MB · Windows 10 ou 11 (64 bits)</small></div>
+  <div class="opt rv"><span class="hud">PC E CELULAR · PELO NAVEGADOR</span><h3>Instalar como app web</h3><p>Mais leve e sempre atualizado. Funciona no Chrome e no Edge (PC e Android) e no Safari do iPhone.</p>
+   <ol><li>Abra este site no Chrome, no Edge ou no Safari</li><li>Clique no botão abaixo (ou em "Instalar" na barra de endereço)</li></ol>
+   <button class="btn g inst" type="button">⬇ Instalar app web</button><small>poucos MB · se atualiza sozinho</small></div>
+ </div>
+</div></section>
+
 <!-- VS LEVI: toca-discos -->
 <style>
 .lev{background:#0e0b14}
@@ -344,7 +369,7 @@ const G=[
 const T=[['afinacao','Afinação','Semana 1'],['riff-rival','Riff Rival','Semana 1'],['distorcao','Distorção','Semana 1'],['bis','Bis','Bônus'],['microfonia','Microfonia','Bônus']];
 
 // download do GitHub
-{const m=location.hostname.match(/^([^.]+)\.github\.io$/),r=location.pathname.split('/').filter(Boolean)[0];if(m)$('dl').href='https://github.com/'+m[1]+'/'+(r||m[1]+'.github.io')+'/releases/latest/download/VS_Levi.zip'}
+{const m=location.hostname.match(/^([^.]+)\.github\.io$/),r=location.pathname.split('/').filter(Boolean)[0];if(m)$('dl').href='https://github.com/'+m[1]+'/'+(r||m[1]+'.github.io')+'/releases/latest/download/VS_Levi.zip';else if(location.protocol==='app:')$('dl').href='https://github.com/Ijs-X/vortexgames/releases/latest/download/VS_Levi.zip';$('dlapp').href=$('dl').href.includes('github.com')?$('dl').href.replace('VS_Levi.zip','VortexGames.zip'):'https://github.com/Ijs-X/vortexgames/releases/latest/download/VortexGames.zip';if(location.protocol==='app:')document.documentElement.classList.add('in-app')}
 
 // monitor em modo demonstração
 // gameplay de verdade (vídeos curtos); sem movimento ou com economia de dados, só imagens
@@ -423,6 +448,8 @@ fr.addEventListener('load',releaseAll);
 // novidades: pra adicionar, coloque um bloco novo no começo da lista
 // tipos: n = NOVO, m = MELHORADO, a = ARRUMADO, r = REMOVIDO
 const N=[
+ {v:'v2.5',d:'2026-12-20',t:'App pra Windows',i:[
+  ['n','Vortex Games pra baixar como programa de Windows (.exe): os 5 jogos, as músicas e o site num app que funciona sem navegador e sem internet.']]},
  {v:'v2.4',d:'2026-12-20',t:'Fliperama vivo',i:[
   ['n','Vortex Games virou app: dá pra instalar no PC (Chrome ou Edge) e no celular, e os jogos abrem até sem internet depois da primeira vez.'],
   ['n','O monitor do topo agora passa trechos de gameplay de verdade de cada jogo.'],
@@ -548,14 +575,15 @@ addEventListener('keydown',e=>{if(!snakeOn||ov.classList.contains('on'))return;c
 try{if(localStorage.getItem('vortex-lenda')==='1')lenda(true,true)}catch(e){}
 
 // ===== app (PC e celular) =====
-const insts=[...document.querySelectorAll('.inst')],standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const inApp=location.protocol==='app:';const insts=[...document.querySelectorAll('.inst')],standalone=inApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let dpr=null;const showInst=v=>insts.forEach(b=>b.hidden=!v);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dpr=e;if(!standalone)showInst(true)});
-if(ios&&!standalone)showInst(true);
+if(!standalone)showInst(true);
 insts.forEach(b=>b.addEventListener('click',async()=>{if(dpr){dpr.prompt();const r=await dpr.userChoice.catch(()=>({}));dpr=null;if(r.outcome==='accepted')showInst(false)}
  else if(ios)toast('No iPhone/iPad: toque em Compartilhar e depois em "Adicionar à Tela de Início"',7000);
- else toast('Use o Chrome ou o Edge pra instalar: ícone de instalar na barra de endereço',6000)}));
+ else if(/OPR\/|Opera|Firefox/i.test(navigator.userAgent))toast('Este navegador não instala apps. Abra o site no Chrome ou no Edge e clique aqui de novo.',7000);
+ else toast('Se a janela não abriu: menu do navegador (⋮) → "Instalar Vortex Games"',7000)}));
 addEventListener('appinstalled',()=>{showInst(false);toast('APP INSTALADO! PROCURE O VORTEX GAMES NOS SEUS APPS',4000)});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // atalhos do app: ?jogo=ember abre direto
