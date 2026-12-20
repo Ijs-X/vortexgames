@@ -67,7 +67,7 @@ a{color:var(--p2)}
 .cart .body{position:relative}
 .sv{white-space:nowrap;position:absolute;top:16px;right:-10px;z-index:3;transform:rotate(7deg);background:#7dffa7;color:#07060a;font:19px/1 var(--hud);padding:5px 9px 4px;border:1px solid #2f6b45;box-shadow:0 3px 0 rgba(0,0,0,.4);pointer-events:none}
 .sv::before{content:"";position:absolute;left:50%;top:-5px;width:14px;height:8px;margin-left:-7px;background:rgba(255,255,255,.35);transform:rotate(-4deg)}
-.toast{position:fixed;left:50%;bottom:26px;z-index:90;transform:translate(-50%,30px);opacity:0;max-width:min(92vw,560px);background:#07060a;border:2px solid var(--p);color:var(--p2);font:23px/1.2 var(--hud);padding:10px 18px;text-align:center;transition:.3s;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.toast{position:fixed;left:50%;bottom:26px;z-index:130;transform:translate(-50%,30px);opacity:0;max-width:min(92vw,560px);background:#07060a;border:2px solid var(--p);color:var(--p2);font:23px/1.2 var(--hud);padding:10px 18px;text-align:center;transition:.3s;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 body.lenda{--p:#f2b705;--p2:#ffe08a;--p3:#7a5300}
 body.lenda .btn:not(.g){color:#1a1200}body.lenda .logo b{background:#f2b705}
@@ -127,9 +127,9 @@ body.lenda .hero{background:radial-gradient(900px 500px at 75% 40%,rgba(242,183,
  <div>
   <span class="kick hud">&gt; insira uma ficha_</span>
   <h1 id="tt">Entre no <b>Vortex</b>: jogos direto no navegador</h1>
-  <p>Cinco jogos completos pra jogar aqui mesmo, sem instalar nada, um mod de Friday Night Funkin' com trilha própria e um jogo no Roblox.</p>
+  <p>Seis jogos completos (um deles online, entre PC e celular) pra jogar aqui mesmo, sem instalar nada, um mod de Friday Night Funkin' com trilha própria e um jogo no Roblox.</p>
   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#jogos">▶ Escolher jogo</a><a class="btn g" href="#vs-levi">Ouvir a VS Levi</a><button class="btn g inst" type="button" hidden>⬇ Instalar app</button></div>
-  <div class="score"><div>05<span>jogos aqui</span></div><div>05<span>músicas originais</span></div><div>01<span>jogo no Roblox</span></div></div>
+  <div class="score"><div>06<span>jogos aqui</span></div><div>05<span>músicas originais</span></div><div>01<span>jogo no Roblox</span></div></div>
  </div>
  <div class="crt rv">
   <div class="scr" id="scr"><span class="nz"></span><span class="osd" id="osd">CH 01</span><span class="osd2">MODO DEMONSTRAÇÃO</span></div>
@@ -179,6 +179,8 @@ body.lenda .hero{background:radial-gradient(900px 500px at 75% 40%,rgba(242,183,
 <section class="sec" id="recordes"><div class="w">
  <div class="sh rv"><span class="hud">// HI-SCORE</span><h2>Seu placar</h2><p>Seus recordes em cada jogo, lidos dos saves guardados neste navegador. Jogue pra entrar no placar.</p></div>
  <div class="hs rv" id="hs"></div>
+ <div class="achd rv"><h3>Conquistas</h3><span id="achn"></span></div>
+ <div class="achs" id="achs"></div>
 </div></section>
 
 <!-- APP: download pro PC -->
@@ -206,6 +208,21 @@ body.lenda .hero{background:radial-gradient(900px 500px at 75% 40%,rgba(242,183,
  </div>
 </div></section>
 
+<style>
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:22px}
+.ac{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:6px}
+.ac .ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#1a1526;border:2px solid #3a3150;filter:grayscale(1);opacity:.5}
+.ac b{display:block;font-size:15px}.ac small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.ac.on{border-color:#6b5320;background:linear-gradient(90deg,rgba(242,183,5,.10),transparent)}
+.ac.on .ico{filter:none;opacity:1;border-color:#f2b705;background:#2a2008;box-shadow:0 0 14px rgba(242,183,5,.35)}
+.ac.on b{color:#ffe08a}
+.achd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:40px}
+.achd h3{font-size:24px}.achd span{font:24px var(--hud);color:#f2b705}
+.xbox{position:fixed;left:50%;bottom:24px;z-index:140;display:flex;align-items:center;gap:14px;padding:10px 22px 10px 10px;border-radius:40px;background:#0e0b14;border:2px solid #f2b705;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(242,183,5,.25);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+.xbox.on{transform:translate(-50%,0)}
+.xbox .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#2a2008;border:2px solid #f2b705}
+.xbox small{display:block;font:18px var(--hud);color:#f2b705}.xbox b{font-size:16px;color:#fff}
+</style>
 <!-- VS LEVI: toca-discos -->
 <style>
 .lev{background:#0e0b14}
@@ -363,6 +380,7 @@ const G=[
  {id:'abyssal',t:'Abyssal',k:'RPG · pixel art',c:'#0f6c8c',src:'games/abyssal.html',d:'RPG de captura de criaturas marinhas: 8 regiões do fundo do mar, 79 espécies e os guardiões dos santuários.',ct:'SETAS andar · Z ok · X menu · SHIFT correr',pad:{l:{t:'dp',k:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']},b:[['A','KeyZ',1],['B','KeyX',1],['CORRER','ShiftLeft']],top:[['START','Enter']]}},
  {id:'spellbound',t:'Spellbound',k:'roguelike · pixel art',c:'#6a3fc4',src:'games/spellbound/index.html',d:'Desça a masmorra da Torre do Mestre, junte runas de elementos e descubra combinações no grimório.',ct:'W/S escolher · ENTER confirmar',pad:{l:{t:'st',n:'mover',k:['KeyW','KeyD','KeyS','KeyA']},r:{t:'st',n:'mirar',k:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']},b:[['DASH','Space',1],['Q','KeyQ'],['E','KeyE'],['F','KeyF']],top:[['OK','Enter'],['VOLTAR','KeyX'],['MAPA','Tab'],['❚❚','Escape']]}},
  {id:'iron-frontier',t:'Iron Frontier',k:'corrida · 3D',c:'#a8562b',src:'games/iron-frontier.html',d:'Corrida a cavalo pelo velho oeste, do Arizona a Nova York, com Stands, campanha e modos malucos.',ct:'A/D desviar · W correr · ESPAÇO pular · E Stand'},
+ {id:'rumble',t:'VORTEX RUMBLE',k:'multiplayer · online',c:'#7b3fe0',src:'games/rumble.html',d:'De 2 a 4 chamas numa arena em cima do vórtice: empurre os outros pra fora com dash. Online entre PC e celular, no mesmo aparelho ou contra bots.',ct:'WASD/setas mover · ESPAÇO dash'},
  {id:'ember',t:'EMBER',k:'plataforma · pixel art',c:'#b4451f',src:'games/ember.html',d:'Uma chama pequena escalando 24 salas difíceis por forja, mina de cristal e a fenda do vórtice. Morreu? Tenta de novo na hora.',ct:'SETAS andar · Z pular · X dash'},
  {id:'lumi',t:'LUMI',k:'puzzle · atmosfera',c:'#2c4a8a',src:'games/lumi/index.html',d:'Uma pequena luz perdida na floresta à noite. Acenda as 30 lanternas, fase a fase.',ct:'MOUSE ou TOQUE guiar a luz'}
 ];
@@ -402,12 +420,12 @@ if(!rm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.cart').f
 
 // abrir jogo
 const ov=$('ov'),fr=$('fr');let last=null,lt=null;
-function play(id){const g=G.find(x=>x.id===id);if(!g)return;SND.coin();imgs.forEach(v=>v.tagName==='VIDEO'&&v.pause());last=document.activeElement;$('ovt').textContent=g.t;ov.classList.add('on');document.body.style.overflow='hidden';
+function play(id){const g=G.find(x=>x.id===id);if(!g)return;document.title=g.t+' · Vortex Games';markOpen(id);SND.coin();imgs.forEach(v=>v.tagName==='VIDEO'&&v.pause());last=document.activeElement;$('ovt').textContent=g.t;ov.classList.add('on');document.body.style.overflow='hidden';
  au.pause();$('ld').style.display='grid';$('ldb').style.width='0';$('ldt').textContent='INSERINDO CARTUCHO…';fr.src='about:blank';
  let p=0;clearInterval(lt);lt=setInterval(()=>{p+=rm?100:12+Math.random()*14;$('ldb').style.width=Math.min(p,100)+'%';
   if(p>=100){clearInterval(lt);$('ldt').textContent='PRONTO!';fr.src=g.src;setTimeout(()=>{$('ld').style.display='none';try{fr.focus()}catch(e){}},rm?0:250)}},90);
  buildPad(g);$('cl').focus()}
-function close(){setTimeout(()=>{renderSaves();if(scrVis&&!snakeOn)vplay(imgs[ch])},300);releaseAll();ov.classList.remove('pad','hasPad');clearInterval(lt);fr.src='about:blank';ov.classList.remove('on');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});last&&last.focus()}
+function close(){document.title='Vortex Games';setTimeout(()=>{renderSaves();if(scrVis&&!snakeOn)vplay(imgs[ch])},300);releaseAll();ov.classList.remove('pad','hasPad');clearInterval(lt);fr.src='about:blank';ov.classList.remove('on');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});last&&last.focus()}
 $('cl').addEventListener('click',close);
 $('fs').addEventListener('click',()=>{const b=ov.querySelector('.bx');const p=b.requestFullscreen?b.requestFullscreen():null;p&&p.catch(()=>{$('fs').disabled=true;$('fs').title='Tela cheia indisponível neste aparelho'})});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')&&!document.fullscreenElement)close()});
@@ -448,6 +466,10 @@ fr.addEventListener('load',releaseAll);
 // novidades: pra adicionar, coloque um bloco novo no começo da lista
 // tipos: n = NOVO, m = MELHORADO, a = ARRUMADO, r = REMOVIDO
 const N=[
+ {v:'v2.6',d:'2026-12-20',t:'Jogo novo: VORTEX RUMBLE',i:[
+  ['n','VORTEX RUMBLE: até 4 chamas numa arena em cima do vórtice. Online entre PC e celular com código de sala, no mesmo aparelho ou contra bots.'],
+  ['n','21 conquistas que valem pra todos os jogos, com aviso na tela quando você desbloqueia e uma estante no placar.'],
+  ['n','App de Windows: o Discord mostra qual jogo você está jogando.']]},
  {v:'v2.5',d:'2026-12-20',t:'App pra Windows',i:[
   ['n','Vortex Games pra baixar como programa de Windows (.exe): os 5 jogos, as músicas e o site num app que funciona sem navegador e sem internet.']]},
  {v:'v2.4',d:'2026-12-20',t:'Fliperama vivo',i:[
@@ -530,6 +552,7 @@ function readSaves(){const o={};
  const c=LS('sbr_3d_desert_save_v2');if(c&&c.stats&&c.stats.races>0){const r=c.records||{};o['iron-frontier']={tag:'SAVE · '+(c.stats.wins||0)+' vitórias',big:r.classic?ft(r.classic):(c.stats.wins||0),bl:r.classic?'melhor tempo':'vitórias',det:[['corridas',c.stats.races],['vitórias',c.stats.wins||0],['campanha',r.campaignBest!=null?r.campaignBest+' pts':'--']]}}
  const d=LS('lumi_save_v1');if(d&&d.done){const n=Object.keys(d.done).length;if(n)o.lumi={tag:'SAVE · '+n+'/30',big:n+'/30',bl:'lanternas',det:[['final',d.ending?'visto':'ainda não']]}}
  const e=LS('ember-save-v1');if(e&&e.rooms){const n=Object.keys(e.rooms).length;if(n){const em=Object.keys(e.em||{}).length,t=(e.time||0)/60;o.ember={tag:'SAVE · '+n+'/24',big:n+'/24',bl:'salas',det:[['mortes',e.deaths||0],['brasas',em+'/24'],['tempo',ft(t)]]}}}
+ const f=LS('vortex-rumble');if(f&&f.matches>0){o.rumble={tag:'SAVE · '+(f.wins||0)+' vitórias',big:f.wins||0,bl:'vitórias',det:[['partidas',f.matches],['empurrões',f.knocks||0],['online',(f.onlineWins||0)+'/'+(f.online||0)]]}}
  return o}
 function renderSaves(){const S=readSaves();let n=0;
  G.forEach(g=>{const c=$('c-'+g.id);if(!c)return;let t=c.querySelector('.sv');const sv=S[g.id];const b=c.querySelector('[data-p]');
@@ -548,7 +571,7 @@ function coins(){if(rm)return;for(let i=0;i<34;i++){const c=document.createEleme
 function lenda(on,quiet){document.body.classList.toggle('lenda',on);try{localStorage.setItem('vortex-lenda',on?'1':'0')}catch(e){}
  $('p1').innerHTML=on?'<i></i>★ MODO LENDA':'<i></i>P1 PRONTO';document.querySelector('meta[name=theme-color]').content=on?'#f2b705':'#8b5cf6';
  let sb=$('chS');if(on&&!sb){sb=document.createElement('button');sb.type='button';sb.id='chS';sb.textContent='★';sb.setAttribute('aria-label','Canal secreto: Snake');$('chs').append(sb)}else if(!on&&sb){sb.remove()}
- if(quiet)return;if(on){SND.fanfare();coins();toast('CÓDIGO ACEITO · MODO LENDA ATIVADO',3200);enterSnake()}else{toast('MODO LENDA DESLIGADO');tune(0)}}
+ if(quiet)return;if(on){try{localStorage.setItem('vortex-konami','1')}catch(e){}setTimeout(()=>checkAch(),300);SND.fanfare();coins();toast('CÓDIGO ACEITO · MODO LENDA ATIVADO',3200);enterSnake()}else{toast('MODO LENDA DESLIGADO');tune(0)}}
 
 // minijogo secreto no monitor: Snake
 const SN={W:32,H:20,c:null,x:null,b:[],d:[1,0],nd:[1,0],f:null,sc:0,hi:0,st:'idle',tm:null};
@@ -561,7 +584,7 @@ function snDraw(){const x=SN.x,S=10;x.fillStyle='#03150a';x.fillRect(0,0,320,200
  if(SN.st!=='run'){x.fillStyle='rgba(3,21,10,.75)';x.fillRect(40,62,240,76);x.textAlign='center';x.fillStyle='#ffe08a';x.font='26px VT323,monospace';x.fillText(SN.st==='over'?'FIM DE JOGO':'SNAKE SECRETO',160,92);
   x.font='16px VT323,monospace';x.fillStyle='#7dffa7';x.fillText(matchMedia('(pointer:coarse)').matches?'deslize na tela pra jogar':'aperte uma seta pra jogar',160,116)}}
 function snStep(){SN.d=SN.nd;const h=[SN.b[0][0]+SN.d[0],SN.b[0][1]+SN.d[1]];
- if(h[0]<0||h[1]<0||h[0]>=SN.W||h[1]>=SN.H||SN.b.some(p=>p[0]===h[0]&&p[1]===h[1])){SN.st='over';clearInterval(SN.tm);SND.die();if(SN.sc>SN.hi){SN.hi=SN.sc;try{localStorage.setItem('vortex-snake',SN.hi)}catch(e){}toast('NOVO RECORDE NO SNAKE: '+SN.hi)}snDraw();return}
+ if(h[0]<0||h[1]<0||h[0]>=SN.W||h[1]>=SN.H||SN.b.some(p=>p[0]===h[0]&&p[1]===h[1])){SN.st='over';clearInterval(SN.tm);SND.die();if(SN.sc>SN.hi){SN.hi=SN.sc;try{localStorage.setItem('vortex-snake',SN.hi)}catch(e){}toast('NOVO RECORDE NO SNAKE: '+SN.hi);checkAch()}snDraw();return}
  SN.b.unshift(h);if(h[0]===SN.f[0]&&h[1]===SN.f[1]){SN.sc++;SND.eat();snFood()}else SN.b.pop();snDraw()}
 function snDir(dx,dy){if(!snakeOn)return;if(SN.st!=='run'){snReset();SN.st='run';clearInterval(SN.tm);SN.tm=setInterval(snStep,95)}if(dx===-SN.d[0]&&dy===-SN.d[1])return;SN.nd=[dx,dy]}
 function enterSnake(){const s=$('scr');if(!SN.c){SN.c=document.createElement('canvas');SN.c.width=320;SN.c.height=200;SN.x=SN.c.getContext('2d');s.append(SN.c);
@@ -589,6 +612,48 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 // atalhos do app: ?jogo=ember abre direto
 {const q=new URLSearchParams(location.search).get('jogo');if(q&&G.some(g=>g.id===q))setTimeout(()=>play(q),300)}
 
+// ===== conquistas do Vortex (valem pra todos os jogos) =====
+const LSg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function markOpen(id){const o=JSON.parse(LSg('vortex-opened')||'[]');if(!o.includes(id)){o.push(id);LSs('vortex-opened',JSON.stringify(o))}setTimeout(checkAch,500)}
+const ACH=[
+ ['ficha','🪙','Primeira ficha','Abriu um jogo',s=>s.opened.length>=1,5],
+ ['cartuchos','🎮','Colecionador','Abriu os 6 jogos',s=>G.every(g=>s.opened.includes(g.id)),20],
+ ['levi','🎸','Fã do Levi','Ouviu as 5 músicas do VS Levi',s=>s.levi.length>=5,15],
+ ['konami','⭐','Código secreto','Ativou o modo lenda',s=>!!LSg('vortex-konami'),15],
+ ['snake','🐍','Cobra criada','Fez 20 pontos no Snake secreto',s=>(+LSg('vortex-snake')||0)>=20,20],
+ ['app','💻','Fliperama em casa','Abriu o Vortex Games como app',s=>!!LSg('vortex-app'),10],
+ ['em1','🔥','Fogo aceso','EMBER: terminou a Forja Fria',s=>s.em&&[1,2,3,4,5,6,7,8].every(i=>s.em.rooms&&s.em.rooms['1-'+i]),15],
+ ['em2','🌋','O fogo voltou','EMBER: zerou o jogo',s=>s.em&&s.em.done,40],
+ ['em3','✨','Chama dourada','EMBER: pegou as 24 brasas',s=>s.em&&Object.keys(s.em.em||{}).length>=24,50],
+ ['ab1','🦪','Primeira pérola','Abyssal: venceu o primeiro santuário',s=>s.ab&&s.ab.pearls>=1,10],
+ ['ab2','🌊','Guardião dos mares','Abyssal: juntou as 8 pérolas',s=>s.ab&&s.ab.pearls>=8,50],
+ ['ab3','🐠','Biólogo marinho','Abyssal: capturou 30 criaturas',s=>s.ab&&Object.keys(s.ab.caught||{}).length>=30,25],
+ ['sb1','🗝️','Fundo da masmorra','Spellbound: chegou ao andar 5',s=>s.sb&&s.sb.best>=5,15],
+ ['sb2','🧙','Mestre da torre','Spellbound: venceu uma partida',s=>s.sb&&s.sb.wins>=1,40],
+ ['if1','🏇','Primeira vitória','Iron Frontier: ganhou uma corrida',s=>s.ir&&s.ir.stats&&s.ir.stats.wins>=1,15],
+ ['if2','🏁','Veterano do oeste','Iron Frontier: correu 20 vezes',s=>s.ir&&s.ir.stats&&s.ir.stats.races>=20,25],
+ ['lu1','🏮','Primeira luz','LUMI: acendeu uma lanterna',s=>s.lu&&Object.keys(s.lu.done||{}).length>=1,5],
+ ['lu2','🌲','Floresta acesa','LUMI: viu o final',s=>s.lu&&s.lu.ending,40],
+ ['ru1','💨','Empurrão','VORTEX RUMBLE: jogou 10 chamas pra fora',s=>s.ru&&s.ru.knocks>=10,15],
+ ['ru2','🏆','Rei da arena','VORTEX RUMBLE: venceu uma partida',s=>s.ru&&s.ru.wins>=1,20],
+ ['ru3','🌐','Campeão online','VORTEX RUMBLE: venceu uma partida online',s=>s.ru&&s.ru.onlineWins>=1,30]];
+function achState(){const J=k=>{try{return JSON.parse(LSg(k)||'null')}catch(e){return null}};
+ return {opened:J('vortex-opened')||[],levi:J('vortex-levi')||[],em:J('ember-save-v1'),ab:J('abyssal_save'),sb:J('spellbound_meta'),ir:J('sbr_3d_desert_save_v2'),lu:J('lumi_save_v1'),ru:J('vortex-rumble')}}
+let achQ=[],achBusy=false;
+function achPop(){if(achBusy||!achQ.length)return;achBusy=true;const a=achQ.shift();let el=document.querySelector('.xbox');if(!el){el=document.createElement('div');el.className='xbox';el.setAttribute('role','status');document.body.append(el)}
+ el.innerHTML=`<span class="ico">${a[1]}</span><span><small>CONQUISTA DESBLOQUEADA · ${a[5]} PTS</small><b>${a[2]}</b></span>`;SND.jingle();requestAnimationFrame(()=>el.classList.add('on'));
+ setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{achBusy=false;achPop()},500)},3800)}
+function checkAch(first){const st=achState(),got=JSON.parse(LSg('vortex-ach')||'{}');const neu=[];
+ for(const a of ACH){if(!got[a[0]]&&a[4](st)){got[a[0]]=Date.now();neu.push(a)}}
+ if(neu.length){LSs('vortex-ach',JSON.stringify(got));if(first&&neu.length>2)toast('🏆 '+neu.length+' CONQUISTAS DESBLOQUEADAS! VEJA NO PLACAR',4000);else{achQ.push(...neu);achPop()}}
+ const n=ACH.filter(a=>got[a[0]]).length,pts=ACH.reduce((t,a)=>t+(got[a[0]]?a[5]:0),0),tot=ACH.reduce((t,a)=>t+a[5],0);
+ $('achn').textContent=n+'/'+ACH.length+' · '+pts+'/'+tot+' PTS';
+ $('achs').innerHTML=ACH.map(a=>`<div class="ac${got[a[0]]?' on':''}"><span class="ico">${a[1]}</span><span><b>${a[2]}</b><small>${a[3]}</small></span></div>`).join('')}
+if(inAppOrStandalone())LSs('vortex-app','1');
+function inAppOrStandalone(){return location.protocol==='app:'||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+addEventListener('storage',()=>{clearTimeout(window.__achT);window.__achT=setTimeout(()=>{checkAch();renderSaves()},400)});
+setTimeout(()=>checkAch(true),1200);
+
 // toca-discos
 $('trk').innerHTML=T.map(([f,n,s],i)=>`<div class="tr" data-i="${i}" role="button" tabindex="0" aria-label="Tocar ${n}"><span class="no">0${i+1}</span><div class="n">${n}<small>${s}</small></div><span class="t" id="t${i}">▶</span><div class="bar" id="b${i}"><i></i></div></div>`).join('');
 const au=new Audio();au.preload='none';let cur=-1;
@@ -599,6 +664,7 @@ $('trk').addEventListener('click',e=>{const r=e.target.closest('.tr');if(!r)retu
  if(bar){if(i===cur&&au.duration){const bb=bar.getBoundingClientRect();au.currentTime=(e.clientX-bb.left)/bb.width*au.duration}return}pick(i)});
 $('trk').addEventListener('keydown',e=>{const r=e.target.closest('.tr');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+r.dataset.i)}});
 au.addEventListener('timeupdate',()=>{if(cur<0)return;$('t'+cur).textContent=fm(au.currentTime)+' / '+fm(au.duration);$('b'+cur).firstChild.style.width=(au.currentTime/(au.duration||1)*100)+'%'});
+au.addEventListener('timeupdate',()=>{if(cur>=0&&au.currentTime>30){const l=JSON.parse(LSg('vortex-levi')||'[]');if(!l.includes(T[cur][0])){l.push(T[cur][0]);LSs('vortex-levi',JSON.stringify(l));checkAch()}}});
 au.addEventListener('ended',()=>{if(cur<T.length-1)pick(cur+1);else{cur=-1;upd()}});
 au.addEventListener('play',upd);au.addEventListener('pause',upd);
 
