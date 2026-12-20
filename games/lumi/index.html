@@ -5,10 +5,20 @@
 @font-face{font-family:Quicksand;src:url(fonts/ui-bold.woff2) format('woff2');font-weight:700}
 @font-face{font-family:Comfortaa;src:url(fonts/title.woff2) format('woff2');font-weight:700}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
-canvas{display:block}
+canvas{display:block;touch-action:none}
 </style></head><body><canvas id="c"></canvas>
 <script src="js/engine.js"></script>
 <script src="js/levels.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>
+<script>
+// toque vira mouse: tocar = clicar, arrastar = mover a luz
+(function(){var c=document.getElementById('c'),id=null;
+function f(t,p,tg){(tg||c).dispatchEvent(new MouseEvent(t,{clientX:p.clientX,clientY:p.clientY,button:0,buttons:t==='mouseup'?0:1,bubbles:true,cancelable:true}))}
+function pick(e){for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===id)return e.changedTouches[i];return null}
+c.addEventListener('touchstart',function(e){e.preventDefault();if(id!==null)return;var t=e.changedTouches[0];id=t.identifier;f('mousemove',t);f('mousedown',t)},{passive:false});
+c.addEventListener('touchmove',function(e){e.preventDefault();var t=pick(e);if(t)f('mousemove',t)},{passive:false});
+function end(e){var t=pick(e);if(!t)return;e.preventDefault();id=null;f('mouseup',t,window)}
+c.addEventListener('touchend',end,{passive:false});c.addEventListener('touchcancel',end,{passive:false});})();
+</script>
 </body></html>
