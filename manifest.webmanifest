@@ -1,0 +1,28 @@
+{
+  "name": "Vortex Games",
+  "short_name": "Vortex",
+  "description": "Jogos pra jogar direto no navegador: Abyssal, Spellbound, Iron Frontier, EMBER e LUMI.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09080c",
+  "theme_color": "#8b5cf6",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "EMBER", "short_name": "EMBER", "url": "./?jogo=ember", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Abyssal", "short_name": "Abyssal", "url": "./?jogo=abyssal", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Spellbound", "short_name": "Spellbound", "url": "./?jogo=spellbound", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Iron Frontier", "short_name": "Iron Frontier", "url": "./?jogo=iron-frontier", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "img/og.jpg", "sizes": "1200x630", "type": "image/jpeg", "form_factor": "wide", "label": "Vortex Games" }
+  ]
+}

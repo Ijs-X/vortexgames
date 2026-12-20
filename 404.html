@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAME OVER · Vortex Games</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/vortexgames/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Unbounded:wght@800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--p:#8b5cf6;--p2:#c4b5fd}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:100vh;display:grid;place-items:center;background:#09080c radial-gradient(700px 420px at 50% 45%,rgba(139,92,246,.18),transparent 70%);color:#eeeaf5;font:16px Inter,system-ui,sans-serif;text-align:center;padding:24px;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none}
+.k{font:24px VT323,monospace;color:var(--p2)}
+h1{font:800 clamp(44px,11vw,120px)/1 Unbounded,sans-serif;margin:8px 0 14px;letter-spacing:.02em;text-shadow:4px 4px 0 #4c2a94,0 0 40px rgba(139,92,246,.45);animation:gl 2.6s steps(1) infinite}
+@keyframes gl{0%,92%,100%{transform:none}93%{transform:translate(-3px,1px) skewX(-4deg)}95%{transform:translate(3px,-1px)}97%{transform:translate(-1px,0) skewX(3deg)}}
+p{color:#a39cb2;max-width:30em;margin:0 auto 26px}
+.c{font:clamp(34px,7vw,60px)/1 VT323,monospace;margin-bottom:26px}.c b{color:var(--p2);font-weight:400}
+a.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border:2px solid var(--p);background:var(--p);color:#fff;font:700 15px Inter,sans-serif;text-decoration:none;text-transform:uppercase;letter-spacing:.06em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+a.btn:hover{filter:brightness(1.15)}
+small{display:block;margin-top:30px;font:18px VT323,monospace;color:#6d6480}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+</style></head><body>
+<main>
+ <div class="k">ERRO 404 · FASE NÃO ENCONTRADA</div>
+ <h1>GAME OVER</h1>
+ <p>Essa página não existe, ou caiu num buraco sem fundo. Sem problema: você ainda tem fichas.</p>
+ <div class="c" id="c" aria-live="polite">CONTINUE? <b id="n">9</b></div>
+ <a class="btn" id="go" href="/vortexgames/">▶ Continuar</a>
+ <small>VORTEX GAMES</small>
+</main>
+<script>
+// volta pro início do site (funciona no GitHub Pages em /vortexgames/ e em domínio próprio)
+const seg=location.pathname.split('/').filter(Boolean)[0];
+const home=location.hostname.endsWith('github.io')&&seg?'/'+seg+'/':'/';
+document.getElementById('go').href=home;
+let n=9;const t=setInterval(()=>{n--;if(n<0){clearInterval(t);location.href=home;return}document.getElementById('n').textContent=n},1000);
+</script>
+</body></html>
