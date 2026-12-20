@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vortex Games</title>
-<meta name="description" content="Jogos pra jogar direto no navegador: Abyssal, Spellbound, Iron Frontier e LUMI. Mais o mod VS Levi de Friday Night Funkin' e o JoJo Battlegrounds no Roblox.">
+<meta name="description" content="Jogos pra jogar direto no navegador: Abyssal, Spellbound, Iron Frontier, EMBER e LUMI. Mais o mod VS Levi de Friday Night Funkin' e o JoJo Battlegrounds no Roblox.">
 <meta name="theme-color" content="#8b5cf6">
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -15,11 +15,11 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ijs-x.github.io/vortexgames/">
 <meta property="og:title" content="Vortex Games · entre no Vortex: jogos direto no navegador">
-<meta property="og:description" content="Abyssal, Spellbound, Iron Frontier e LUMI pra jogar grátis no navegador, mais o mod VS Levi de Friday Night Funkin'.">
+<meta property="og:description" content="Abyssal, Spellbound, Iron Frontier, EMBER e LUMI pra jogar grátis no navegador, mais o mod VS Levi de Friday Night Funkin'.">
 <meta property="og:image" content="https://ijs-x.github.io/vortexgames/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vortex Games: telas dos jogos Abyssal, Spellbound, Iron Frontier e LUMI">
+<meta property="og:image:alt" content="Vortex Games: telas dos jogos Abyssal, Spellbound, Iron Frontier, EMBER, LUMI e do mod VS Levi">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vortex Games">
 <meta name="twitter:description" content="Entre no Vortex: jogos direto no navegador.">
@@ -100,9 +100,9 @@ a{color:var(--p2)}
  <div>
   <span class="kick hud">&gt; insira uma ficha_</span>
   <h1 id="tt">Entre no <b>Vortex</b>: jogos direto no navegador</h1>
-  <p>Quatro jogos completos pra jogar aqui mesmo, sem instalar nada, um mod de Friday Night Funkin' com trilha própria e um jogo no Roblox.</p>
+  <p>Cinco jogos completos pra jogar aqui mesmo, sem instalar nada, um mod de Friday Night Funkin' com trilha própria e um jogo no Roblox.</p>
   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#jogos">▶ Escolher jogo</a><a class="btn g" href="#vs-levi">Ouvir a VS Levi</a></div>
-  <div class="score"><div>04<span>jogos aqui</span></div><div>05<span>músicas originais</span></div><div>01<span>jogo no Roblox</span></div></div>
+  <div class="score"><div>05<span>jogos aqui</span></div><div>05<span>músicas originais</span></div><div>01<span>jogo no Roblox</span></div></div>
  </div>
  <div class="crt rv">
   <div class="scr" id="scr"><span class="nz"></span><span class="osd" id="osd">CH 01</span><span class="osd2">MODO DEMONSTRAÇÃO</span></div>
@@ -291,6 +291,7 @@ const G=[
  {id:'abyssal',t:'Abyssal',k:'RPG · pixel art',c:'#0f6c8c',src:'games/abyssal.html',d:'RPG de captura de criaturas marinhas: 8 regiões do fundo do mar, 79 espécies e os guardiões dos santuários.',ct:'SETAS andar · Z ok · X menu · SHIFT correr',pad:{l:{t:'dp',k:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']},b:[['A','KeyZ',1],['B','KeyX',1],['CORRER','ShiftLeft']],top:[['START','Enter']]}},
  {id:'spellbound',t:'Spellbound',k:'roguelike · pixel art',c:'#6a3fc4',src:'games/spellbound/index.html',d:'Desça a masmorra da Torre do Mestre, junte runas de elementos e descubra combinações no grimório.',ct:'W/S escolher · ENTER confirmar',pad:{l:{t:'st',n:'mover',k:['KeyW','KeyD','KeyS','KeyA']},r:{t:'st',n:'mirar',k:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']},b:[['DASH','Space',1],['Q','KeyQ'],['E','KeyE'],['F','KeyF']],top:[['OK','Enter'],['VOLTAR','KeyX'],['MAPA','Tab'],['❚❚','Escape']]}},
  {id:'iron-frontier',t:'Iron Frontier',k:'corrida · 3D',c:'#a8562b',src:'games/iron-frontier.html',d:'Corrida a cavalo pelo velho oeste, do Arizona a Nova York, com Stands, campanha e modos malucos.',ct:'A/D desviar · W correr · ESPAÇO pular · E Stand'},
+ {id:'ember',t:'EMBER',k:'plataforma · pixel art',c:'#b4451f',src:'games/ember.html',d:'Uma chama pequena escalando 24 salas difíceis por forja, mina de cristal e a fenda do vórtice. Morreu? Tenta de novo na hora.',ct:'SETAS andar · Z pular · X dash'},
  {id:'lumi',t:'LUMI',k:'puzzle · atmosfera',c:'#2c4a8a',src:'games/lumi/index.html',d:'Uma pequena luz perdida na floresta à noite. Acenda as 30 lanternas, fase a fase.',ct:'MOUSE ou TOQUE guiar a luz'}
 ];
 const T=[['afinacao','Afinação','Semana 1'],['riff-rival','Riff Rival','Semana 1'],['distorcao','Distorção','Semana 1'],['bis','Bis','Bônus'],['microfonia','Microfonia','Bônus']];
@@ -366,6 +367,9 @@ fr.addEventListener('load',releaseAll);
 // novidades: pra adicionar, coloque um bloco novo no começo da lista
 // tipos: n = NOVO, m = MELHORADO, a = ARRUMADO, r = REMOVIDO
 const N=[
+ {v:'v2.3',d:'2026-12-20',t:'Jogo novo: EMBER',i:[
+  ['n','EMBER, um jogo de plataforma de precisão em pixel art: 24 salas em 3 mundos, com pulo na parede, dash em 8 direções, molas, cristais e blocos que trocam de lugar.'],
+  ['n','Dá pra jogar no teclado, no controle ou no celular, e tem modo de ajuda nas opções pra quem travar numa sala.']]},
  {v:'v2.2',d:'2026-12-20',t:'Agora é Vortex Games',i:[
   ['m','O site mudou de nome: IJS Games agora é Vortex Games, com logo novo em espiral e endereço novo.']]},
  {v:'v2.1',d:'2026-12-20',t:'Jogando no celular',i:[
