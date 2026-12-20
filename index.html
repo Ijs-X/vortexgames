@@ -3,232 +3,425 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IJS Games</title>
-<meta name="claude:search" content="Site com os jogos independentes do IJS, todos jogáveis no navegador: Abyssal, Spellbound, LUMI e Iron Frontier, além do mod VS Levi para Friday Night Funkin' com player das músicas e do JoJo Battlegrounds no Roblox. Visual escuro em preto e cinza com destaques roxos, cards com capas e botão de jogar em tela cheia. Parecido com uma página de estúdio indie ou um catálogo estilo itch.io.">
+<title>Vortex Games</title>
+<meta name="description" content="Jogos pra jogar direto no navegador: Abyssal, Spellbound, Iron Frontier e LUMI. Mais o mod VS Levi de Friday Night Funkin' e o JoJo Battlegrounds no Roblox.">
+<meta name="theme-color" content="#8b5cf6">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vortex Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://ijs-x.github.io/vortexgames/">
+<meta property="og:title" content="Vortex Games · entre no Vortex: jogos direto no navegador">
+<meta property="og:description" content="Abyssal, Spellbound, Iron Frontier e LUMI pra jogar grátis no navegador, mais o mod VS Levi de Friday Night Funkin'.">
+<meta property="og:image" content="https://ijs-x.github.io/vortexgames/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vortex Games: telas dos jogos Abyssal, Spellbound, Iron Frontier e LUMI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vortex Games">
+<meta name="twitter:description" content="Entre no Vortex: jogos direto no navegador.">
+<meta name="twitter:image" content="https://ijs-x.github.io/vortexgames/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0a0f;--bg2:#131119;--bg3:#1c1924;--line:#2c2836;--ink:#ece9f2;--mut:#a49fb0;--p:#8b5cf6;--p2:#c4b5fd;--p3:#3b2a63}
+:root{color-scheme:dark;--bg:#09080c;--bg2:#121018;--bg3:#1c1824;--line:#2d2738;--ink:#eeeaf5;--mut:#a39cb2;--p:#8b5cf6;--p2:#c4b5fd;--p3:#4c2a94;--hud:"VT323",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0}
 a{color:var(--p2)}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--p);background:var(--p);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.btn.g{background:transparent;color:var(--p2);border-color:var(--line)}
-.btn:hover{filter:brightness(1.12)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
-.tw-c{display:inline-block;width:.07em;height:.85em;background:var(--p2);margin-left:6px;vertical-align:-.04em;animation:bl 1s steps(1) infinite}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.hud{font-family:var(--hud);letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--p);background:var(--p);color:#fff;font:700 15px Inter,sans-serif;text-decoration:none;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn.g{background:transparent;color:var(--p2)}
+:focus-visible{outline:3px solid var(--p2);outline-offset:3px}
+.tw-c{display:inline-block;width:.1em;height:.82em;background:var(--p2);margin-left:6px;vertical-align:-.02em;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
-.fd{opacity:0;transition:opacity .9s ease}.fd.in{opacity:1}
-@media (prefers-reduced-motion:reduce){.rv,.fd{opacity:1!important;transform:none!important}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
+<!-- HUD -->
 <style>
-nav{position:sticky;top:0;z-index:20;background:rgba(11,10,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;gap:20px;height:64px}
-.logo{font:700 22px "Chakra Petch",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:14px;height:14px;background:var(--p);transform:rotate(45deg);display:block}
-nav .l{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
-nav .l a{color:var(--mut);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px;white-space:nowrap}
-nav .l a:hover{color:var(--ink);background:var(--bg3)}
+.top{position:sticky;top:0;z-index:40;background:rgba(9,8,12,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:20px;height:62px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 18px Unbounded,sans-serif}
+.logo b svg{width:22px;height:22px}.logo b{display:grid;place-items:center;width:34px;height:34px;background:var(--p);color:#fff;font:26px var(--hud);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.top nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto}
+.top nav a{font:22px var(--hud);color:var(--mut);text-decoration:none;padding:6px 12px;white-space:nowrap}
+.top nav a:hover{color:var(--ink)}.top nav a:hover::before{content:"▸ ";color:var(--p)}
+.p1{font:20px var(--hud);color:var(--p2);white-space:nowrap}.p1 i{display:inline-block;width:9px;height:9px;background:#3ee27a;margin-right:6px;animation:bl 1.4s steps(1) infinite}
+@media(max-width:700px){.p1{display:none}}
+@media(max-width:520px){.logo span{display:none}.top nav{margin-left:auto}.top nav a{font-size:20px;padding:6px 8px}}
+@media(max-width:430px){.top nav a{font-size:19px;padding:6px 5px}.top nav a[href="#roblox"]{display:none}}
 </style>
-<nav><div class="w"><a class="logo" href="#topo"><i></i>IJS Games</a><div class="l"><a href="#jogos">Jogos</a><a href="#vs-levi">VS Levi</a><a href="#roblox">Roblox</a></div></div></nav>
-
-<style>
-.hero{background:var(--bg2);border-bottom:1px solid var(--line);overflow:hidden}
-.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
-.hero h1{font-size:clamp(38px,6vw,64px)}
-.hero h1 b{color:var(--p2);font-weight:700}
-.hero p{color:var(--mut);font-size:18px;max-width:34em;margin:18px 0 26px}
-.hero .bt{display:flex;flex-wrap:wrap;gap:10px}
-.mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;transform:rotate(-4deg) scale(1.08)}
-.mos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
-.mos img:nth-child(2n){transform:translateY(18px)}
-.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
-.stats div{font:700 30px "Chakra Petch",sans-serif}.stats span{display:block;font:500 13px Inter,sans-serif;color:var(--mut)}
-@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}.mos{transform:none}.mos img:nth-child(2n){transform:none}}
-</style>
-<header class="hero" id="topo"><div class="w">
- <div>
-  <h1>Jogos feitos por <b>IJS</b>, direto no navegador</h1>
-  <p>Quatro jogos completos pra jogar aqui mesmo, sem instalar nada, mais um mod de Friday Night Funkin' com trilha própria e um jogo no Roblox.</p>
-  <div class="bt"><a class="btn" href="#jogos">Ver os jogos</a><a class="btn g" href="#vs-levi">Ouvir a VS Levi</a></div>
-  <div class="stats"><div>4<span>jogáveis aqui</span></div><div>5<span>músicas originais</span></div><div>1<span>jogo no Roblox</span></div></div>
- </div>
- <div class="mos" id="mos"></div>
+<header class="top"><div class="w">
+ <a class="logo" href="#topo" aria-label="Vortex Games, início"><b><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M48.7 52.4 L48.5 52.4 L48.2 52.5 L48.0 52.5 L47.7 52.5 L47.5 52.5 L47.2 52.5 L46.9 52.4 L46.7 52.3 L46.4 52.2 L46.1 52.1 L45.8 51.9 L45.6 51.8 L45.3 51.6 L45.1 51.3 L44.8 51.1 L44.6 50.8 L44.4 50.5 L44.2 50.2 L44.0 49.9 L43.9 49.5 L43.7 49.1 L43.6 48.7 L43.5 48.3 L43.5 47.9 L43.5 47.5 L43.5 47.0 L43.5 46.6 L43.5 46.1 L43.6 45.6 L43.8 45.2 L43.9 44.7 L44.1 44.3 L44.3 43.8 L44.6 43.4 L44.9 42.9 L45.2 42.5 L45.6 42.1 L45.9 41.7 L46.4 41.3 L46.8 40.9 L47.3 40.6 L47.8 40.3 L48.3 40.0 L48.9 39.8 L49.5 39.5 L50.1 39.4 L50.7 39.2 L51.3 39.1 L52.0 39.0 L52.7 39.0 L53.4 39.0 L54.0 39.0 L54.7 39.1 L55.4 39.3 L56.1 39.4 L56.8 39.7 L57.5 39.9 L58.2 40.3 L58.9 40.6 L59.5 41.0 L60.1 41.5 L60.7 42.0 L61.3 42.5 L61.9 43.1 L62.4 43.7 L62.9 44.4 L63.4 45.1 L63.8 45.8 L64.2 46.5 L64.6 47.3 L64.9 48.2 L65.1 49.0 L65.3 49.9 L65.5 50.8 L65.6 51.7 L65.6 52.6 L65.6 53.5 L65.5 54.5 L65.4 55.4 L65.2 56.4 L65.0 57.3 L64.7 58.2 L64.4 59.2 L64.0 60.1 L63.5 61.0 L63.0 61.9 L62.4 62.7 L61.7 63.5 L61.0 64.3 L60.3 65.1 L59.5 65.8 L58.7 66.5 L57.8 67.1 L56.8 67.7 L55.9 68.2 L54.8 68.7 L53.8 69.1 L52.7 69.4 L51.6 69.7 L50.5 70.0 L49.3 70.1 L48.1 70.2 L47.0 70.3 L45.8 70.2 L44.6 70.1 L43.3 69.9 L42.1 69.7 L41.0 69.4 L39.8 69.0 L38.6 68.5 L37.5 67.9 L36.3 67.3 L35.3 66.6 L34.2 65.9 L33.2 65.1 L32.2 64.2 L31.3 63.2 L30.4 62.2 L29.6 61.2 L28.8 60.0 L28.1 58.9 L27.5 57.6 L26.9 56.4 L26.4 55.1 L26.0 53.7 L25.6 52.4 L25.4 51.0 L25.2 49.5 L25.1 48.1 L25.1 46.7 L25.1 45.2 L25.3 43.7 L25.5 42.3 L25.8 40.8 L26.3 39.4 L26.8 37.9 L27.3 36.5 L28.0 35.1 L28.8 33.8 L29.6 32.5 L30.5 31.2 L31.5 30.0 L32.6 28.8 L33.7 27.7 L34.9 26.7 L36.2 25.7 L37.6 24.8 L39.0 24.0 L40.4 23.2 L41.9 22.5 L43.5 22.0 L45.1 21.5 L46.7 21.0 L48.4 20.7 L50.1 20.5 L51.8 20.4 L53.5 20.4 L55.2 20.5 L57.0 20.6 L58.7 20.9 L60.4 21.3 L62.1 21.8 L63.8 22.4 L65.4 23.1 L67.1 23.9 L68.6 24.8 L70.2 25.7 L71.7 26.8 L73.1 28.0 L74.4 29.2 L75.7 30.6 L77.0 32.0 L78.1 33.5 L79.2 35.0 L80.1 36.7 L81.0 38.4 L81.8 40.1 L82.5 41.9 L83.0 43.8 L83.5 45.7" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="50" r="5.5" fill="#fff"/></svg></b><span>Vortex Games</span></a>
+ <nav><a href="#jogos">Jogos</a><a href="#vs-levi">VS Levi</a><a href="#roblox">Roblox</a><a href="#novidades" id="nvl">Novidades</a></nav>
+ <span class="p1"><i></i>P1 PRONTO</span>
 </div></header>
 
+<!-- HERO: monitor CRT -->
 <style>
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.sh h2{font-size:clamp(30px,4vw,44px)}.sh p{color:var(--mut);margin:6px 0 0;max-width:40em}
-.filt{display:flex;gap:6px;flex-wrap:wrap}
-.filt button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer}
-.filt button[aria-pressed=true]{background:var(--p3);border-color:var(--p);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--p);transform:translateY(-3px)}
-.cv{position:relative;aspect-ratio:16/9;background:var(--bg3);cursor:pointer;border:0;padding:0;display:block;width:100%}
-.cv img{width:100%;height:100%;object-fit:cover;display:block}
-.cv .pl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,10,15,.55);opacity:0;transition:opacity .2s;color:#fff;font:700 18px "Chakra Petch",sans-serif}
-.cv:hover .pl,.cv:focus-visible .pl{opacity:1}
-.bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.tg{display:flex;gap:6px;flex-wrap:wrap}.tg span{font-size:13px;color:var(--p2);background:var(--p3);padding:3px 10px;border-radius:999px}
-.bd h3{font-size:26px}.bd p{margin:0;color:var(--mut)}
-.ct{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
-.ct b{color:var(--ink);font-weight:500}
-.bd .bt{display:flex;gap:8px;flex-wrap:wrap}
+.hero{padding:56px 0 70px;border-bottom:1px solid var(--line);background:radial-gradient(900px 500px at 75% 40%,rgba(139,92,246,.16),transparent 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.kick{font:24px var(--hud);color:var(--p2)}
+.hero h1{font-size:clamp(36px,5.4vw,62px);margin:10px 0 0}
+.hero h1 b{color:var(--p2)}
+.hero p{color:var(--mut);font-size:18px;max-width:30em;margin:18px 0 26px}
+.score{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.score div{font:46px/1 var(--hud);color:var(--ink)}.score span{display:block;font:500 13px Inter,sans-serif;color:var(--mut);margin-top:4px}
+.crt{position:relative;background:#1a1622;border:2px solid #2f2840;border-radius:26px;padding:22px 22px 54px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.06)}
+.scr{position:relative;aspect-ratio:16/10;border-radius:18px/22px;overflow:hidden;background:#000;box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;filter:saturate(1.15) contrast(1.05)}
+.scr img.on{opacity:1}
+.scr::before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px);pointer-events:none}
+.scr::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.7));pointer-events:none}
+.scr .nz{position:absolute;inset:-50%;z-index:4;opacity:0;background:repeating-radial-gradient(circle at 30% 40%,#fff 0 1px,#000 1px 3px);mix-blend-mode:screen}
+.scr.sw .nz{animation:nz .28s steps(3)}
+@keyframes nz{0%{opacity:.55;transform:translate(0,0)}50%{opacity:.4;transform:translate(-8%,6%)}100%{opacity:0;transform:translate(5%,-4%)}}
+.osd{position:absolute;z-index:5;top:12px;left:16px;font:24px var(--hud);color:#7dffa7;text-shadow:0 0 8px rgba(125,255,167,.6)}
+.osd2{position:absolute;z-index:5;bottom:12px;right:16px;font:22px var(--hud);color:#fff;text-shadow:0 0 6px #000;animation:bl 1.2s steps(1) infinite}
+.crt .brand{position:absolute;left:28px;bottom:16px;font:20px var(--hud);color:#6d6480}
+.crt .leds{position:absolute;right:28px;bottom:20px;display:flex;gap:8px}.leds i{width:10px;height:10px;border-radius:50%;background:#3ee27a;box-shadow:0 0 8px #3ee27a}.leds i+i{background:var(--p);box-shadow:0 0 8px var(--p)}
+.chs{display:flex;gap:6px;position:absolute;left:50%;bottom:14px;transform:translateX(-50%)}
+.chs button{width:30px;height:22px;border:0;background:#2b2538;color:var(--mut);font:18px var(--hud);cursor:pointer;border-radius:3px}
+.chs button[aria-pressed=true]{background:var(--p);color:#fff}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="jogos"><div class="w">
- <div class="sh"><div><h2>Jogos</h2><p>Clique na capa ou em Jogar. O jogo abre aqui por cima, e dá pra colocar em tela cheia.</p></div>
- <div class="filt" id="filt"></div></div>
- <div class="grid" id="grid"></div>
-</div></section>
-
-<style>
-.lev{background:#120d1c}
-.lev .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
-.lev .ban{border-radius:16px;overflow:hidden;border:1px solid var(--line)}.lev .ban img{width:100%;display:block}
-.lev h2{font-size:clamp(30px,4vw,44px)}
-.lev .inf p{color:var(--mut)}
-.lev .inf ul{margin:0 0 18px;padding-left:20px;color:var(--mut)}
-.trk{display:flex;flex-direction:column;gap:8px;margin-top:22px}
-.tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.tr.on{border-color:var(--p)}
-.tr button{width:44px;height:44px;border-radius:50%;border:0;background:var(--p);color:#fff;cursor:pointer;display:grid;place-items:center}
-.tr svg{width:18px;height:18px;fill:currentColor}
-.tr .n{font-weight:700}.tr .n small{display:block;color:var(--mut);font-weight:400;font-size:13px}
-.tr .t{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
-.bar{grid-column:2/4;height:6px;background:var(--bg3);border-radius:3px;cursor:pointer;display:none}.tr.on .bar{display:block}
-.bar i{display:block;height:100%;width:0;background:var(--p2);border-radius:3px}
-@media(max-width:820px){.lev .top{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="lev" id="vs-levi"><div class="w">
- <div class="top">
-  <div class="ban"><img src="img/vs-levi.jpg" alt="Levi com a guitarra na garagem, com o logo VS Levi"></div>
-  <div class="inf">
-   <h2>VS Levi</h2>
-   <p>Mod de Friday Night Funkin' para o Psych Engine. O Levi é o amigo rival do BF, roqueiro de garagem com uma guitarra Flying V, e desafia ele pra um duelo de rock.</p>
-   <ul><li>5 músicas originais, cada uma com 2 a 3 minutos</li><li>Palco da garagem com holofotes, amplificadores e público</li><li>Notas em formato de palheta, cutscenes com diálogo e game over próprio</li><li>Personagem desenhado à mão, com raios que somem a cada nota</li></ul>
-   <p><a class="btn" id="dl" href="#vs-levi">Baixar o mod (28 MB)</a></p><p style="font-size:14px">Descompacte e coloque a pasta IjsWeek dentro de PsychEngine/mods.</p>
-  </div>
+<section class="hero" id="topo"><div class="w">
+ <div>
+  <span class="kick hud">&gt; insira uma ficha_</span>
+  <h1 id="tt">Entre no <b>Vortex</b>: jogos direto no navegador</h1>
+  <p>Quatro jogos completos pra jogar aqui mesmo, sem instalar nada, um mod de Friday Night Funkin' com trilha própria e um jogo no Roblox.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#jogos">▶ Escolher jogo</a><a class="btn g" href="#vs-levi">Ouvir a VS Levi</a></div>
+  <div class="score"><div>04<span>jogos aqui</span></div><div>05<span>músicas originais</span></div><div>01<span>jogo no Roblox</span></div></div>
  </div>
- <div class="trk" id="trk"></div>
+ <div class="crt rv">
+  <div class="scr" id="scr"><span class="nz"></span><span class="osd" id="osd">CH 01</span><span class="osd2">MODO DEMONSTRAÇÃO</span></div>
+  <span class="brand">VORTEX · 1000</span><div class="chs" id="chs"></div><span class="leds"><i></i><i></i></span>
+ </div>
 </div></section>
 
+<!-- JOGOS: cartuchos -->
 <style>
-.rb .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:32px}
-.rb .art{aspect-ratio:16/9;border-radius:12px;background:repeating-linear-gradient(135deg,#1c1924 0 22px,#221d2e 22px 44px);display:grid;place-items:center;border:1px solid var(--line)}
-.rb .art b{font:700 clamp(28px,4vw,46px) "Chakra Petch",sans-serif;color:var(--p2);text-align:center;line-height:1}
-.rb .art b small{display:block;font-size:16px;color:var(--mut);margin-top:8px;font-family:Inter,sans-serif;font-weight:500}
-.rb h2{font-size:clamp(28px,3.5vw,40px)}.rb p{color:var(--mut)}
-@media(max-width:820px){.rb .box{grid-template-columns:minmax(0,1fr);padding:20px}}
+.sec{padding:76px 0;border-bottom:1px solid var(--line)}
+.sh{margin-bottom:38px}.sh .hud{font-size:24px;color:var(--p2)}.sh h2{font-size:clamp(30px,4vw,46px);margin-top:4px}.sh p{color:var(--mut);margin:10px 0 0;max-width:42em}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:30px 24px;perspective:1000px}
+.cart{display:flex;flex-direction:column;position:relative;transform-style:preserve-3d;transition:transform .2s ease}
+.cart .body{flex:1;display:flex;flex-direction:column;background:linear-gradient(#2a2433,#1d1925);border:2px solid #3a3247;border-radius:10px 10px 16px 16px;padding:30px 14px 16px;clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);position:relative}
+.cart .body::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:46%;height:8px;background:repeating-linear-gradient(90deg,#3d3549 0 4px,transparent 4px 8px);border-radius:2px}
+.lab{border-radius:6px;overflow:hidden;background:var(--c,#8b5cf6);padding:8px;position:relative}
+.lab img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:3px}
+.lab::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) var(--sx,45%),transparent 60%);opacity:0;transition:opacity .2s;pointer-events:none}
+.cart:hover .lab::after{opacity:1}
+.lab h3{font-size:20px;color:#fff;padding:10px 4px 2px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lab small{display:block;font:18px var(--hud);color:rgba(255,255,255,.85);padding:0 4px 2px}
+.cart p{color:var(--mut);font-size:15px;margin:14px 2px 12px}
+.ctl{font:19px var(--hud);color:#8f86a2;margin:0 2px 14px;line-height:1.2}
+.cart .btn{width:100%;margin-top:auto}
+.cart .pins{height:12px;margin:0 22px;background:repeating-linear-gradient(90deg,#b99a3e 0 10px,transparent 10px 15px);border-radius:0 0 3px 3px;opacity:.8}
 </style>
-<section class="rb" id="roblox"><div class="w"><div class="box">
- <div class="art"><b>Battlegrounds<small>jogo de Roblox</small></b></div>
- <div><h2>JoJo Battlegrounds</h2><p>Um jogo de luta no estilo battlegrounds, inspirado em JoJo e feito no Roblox Studio. Ele roda dentro do Roblox, então não dá pra jogar por aqui.</p></div>
+<section class="sec" id="jogos"><div class="w">
+ <div class="sh rv"><span class="hud">// SELECIONE O JOGO</span><h2>Escolha seu cartucho</h2><p>Clique em Jogar e o jogo carrega aqui mesmo. Dá pra colocar em tela cheia, e os saves ficam no seu navegador.</p></div>
+ <div class="shelf" id="shelf"></div>
+</div></section>
+
+<!-- VS LEVI: toca-discos -->
+<style>
+.lev{background:#0e0b14}
+.lev .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.lev{overflow-x:clip}
+.deck{position:relative;aspect-ratio:1/1;max-width:500px;width:100%;margin:0 auto}
+.sleeve{position:absolute;left:0;top:6%;width:70%;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);z-index:2;background:#000}
+.sleeve img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.rec{position:absolute;right:0;top:12%;width:64%;aspect-ratio:1;border-radius:50%;z-index:1;transition:transform .8s ease;
+ background:radial-gradient(circle,#111 0 3%,var(--p) 3.2% 22%,#1a1a1a 22.5% 24%,transparent 24.5%),repeating-radial-gradient(circle,#0c0c0e 0 2px,#1b1a1f 2px 4px);box-shadow:0 14px 40px rgba(0,0,0,.7)}
+.rec::after{content:"VS LEVI";position:absolute;left:50%;top:50%;transform:translate(-50%,-150%);font:800 10px Unbounded,sans-serif;color:#fff;letter-spacing:.1em}
+.rec .shine{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.08) 14%,transparent 18% 60%,rgba(255,255,255,.06) 64%,transparent 68%)}
+.deck.play .rec{transform:translateX(14%)}
+.deck.play .rec .spin{animation:spin 1.8s linear infinite}
+.rec .spin{position:absolute;inset:0;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;right:-2%;top:4%;width:6%;height:52%;z-index:3;transform-origin:50% 8%;transform:rotate(-26deg);transition:transform .8s ease}
+.arm::before{content:"";position:absolute;left:50%;top:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#3a3446;border:3px solid #574e66}
+.arm::after{content:"";position:absolute;left:50%;top:12px;bottom:0;width:6px;margin-left:-3px;background:linear-gradient(#bdb6c9,#7c7489);border-radius:3px}
+.deck.play .arm{transform:rotate(4deg)}
+.lev h2{font-size:clamp(34px,4.5vw,52px)}
+.lev .inf p{color:var(--mut)}
+.lev ul.f{margin:0 0 22px;padding:0;list-style:none;color:var(--mut)}.lev ul.f li{padding:4px 0 4px 22px;position:relative}.lev ul.f li::before{content:"▸";position:absolute;left:0;color:var(--p)}
+.trk{margin-top:26px;border-top:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.tr:hover{background:rgba(139,92,246,.07)}
+.tr .no{font:26px var(--hud);color:var(--mut)}
+.tr.on .no{color:var(--p2)}
+.tr .n{font-weight:700}.tr .n small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tr .t{font:20px var(--hud);color:var(--mut)}
+.tr .bar{grid-column:2/4;height:4px;background:var(--bg3);display:none;cursor:pointer}.tr.on .bar{display:block}
+.tr .bar i{display:block;height:100%;width:0;background:var(--p2)}
+.dlrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.dlrow small{color:var(--mut)}
+@media(max-width:860px){.lev .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec lev" id="vs-levi"><div class="w"><div class="grid">
+ <div class="deck rv" id="deck">
+  <div class="rec"><div class="spin"><div class="shine"></div></div></div>
+  <div class="sleeve"><img src="img/vs-levi.jpg" alt="Capa: Levi com a guitarra na garagem, logo VS Levi"></div>
+  <div class="arm"></div>
+ </div>
+ <div class="inf rv">
+  <span class="hud" style="font-size:24px;color:var(--p2)">// LADO A</span>
+  <h2>VS Levi</h2>
+  <p>Mod de Friday Night Funkin' para o Psych Engine. O Levi é o amigo rival do BF, roqueiro de garagem com uma Flying V, e chama ele pra um duelo de rock.</p>
+  <ul class="f"><li>5 músicas originais de 2 a 3 minutos</li><li>Palco da garagem com holofotes, amplificadores e público</li><li>Notas de palheta, cutscenes com diálogo e game over próprio</li><li>Levi desenhado à mão, com raios que somem a cada nota</li></ul>
+  <div class="dlrow"><a class="btn" id="dl" href="#vs-levi">Baixar o mod</a><small>Descompacte e coloque a pasta IjsWeek em PsychEngine/mods.</small></div>
+  <div class="trk" id="trk"></div>
+ </div>
 </div></div></section>
 
+<!-- ROBLOX: conquista -->
 <style>
-footer{padding:36px 0 48px;color:var(--mut);font-size:14px}
-footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ach{display:flex;align-items:center;gap:22px;background:linear-gradient(90deg,#1d1828,#141119);border:1px solid var(--line);border-left:6px solid var(--p);padding:24px 28px;border-radius:4px 60px 60px 4px;max-width:880px}
+.ach .ic{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--p3);border:3px solid var(--p);font:800 30px Unbounded,sans-serif;color:#fff}
+.ach .hud{font-size:22px;color:var(--p2)}
+.ach h2{font-size:clamp(22px,3vw,30px);margin:2px 0 6px}
+.ach p{margin:0;color:var(--mut)}
+@media(max-width:600px){.ach{flex-direction:column;align-items:flex-start;border-radius:4px 30px 30px 4px}}
 </style>
-<footer><div class="w"><span>IJS Games, todos os jogos feitos com muito café e ideias malucas.</span><a href="#topo">Voltar ao topo</a></div></footer>
+<section class="sec" id="roblox"><div class="w">
+ <div class="ach rv"><div class="ic">R</div><div><span class="hud">CONQUISTA DESBLOQUEADA</span><h2>JoJo Battlegrounds</h2><p>Um jogo de luta no estilo battlegrounds, inspirado em JoJo e feito no Roblox Studio. Ele roda dentro do Roblox, então não dá pra jogar por aqui.</p></div></div>
+</div></section>
 
+<!-- RODAPÉ: continue? -->
+<style>
+footer{padding:64px 0 70px;text-align:center}
+.cont{font:clamp(40px,7vw,72px)/1 var(--hud);color:var(--ink)}
+.cont b{color:var(--p2);font-weight:400}
+footer p{color:var(--mut);margin:14px 0 22px}
+footer small{display:block;margin-top:34px;color:#6d6480;font:18px var(--hud)}
+</style>
+
+<style>
+.top nav a#nvl{position:relative}
+.top nav a#nvl.new::after{content:"";position:absolute;top:4px;right:0;width:8px;height:8px;border-radius:50%;background:#7dffa7;box-shadow:0 0 8px #7dffa7;animation:bl 1s steps(1) infinite}
+.log{background:#07060a;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.log .bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--bg3);border-bottom:1px solid var(--line);font:22px var(--hud);color:var(--mut)}
+.log .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}.log .bar i:first-child{background:var(--p)}
+.log .bar span{margin-left:auto}
+.ent{padding:22px 24px;border-bottom:1px dashed var(--line)}.ent:last-child{border:0}
+.ent header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.ent .v{font:26px var(--hud);color:#7dffa7}.ent h3{font-size:19px}.ent time{font:20px var(--hud);color:var(--mut);margin-left:auto}
+.ent .nw{font:18px var(--hud);background:#7dffa7;color:#07060a;padding:0 8px;animation:bl 1.2s steps(1) infinite}
+.ent ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ent li{display:flex;gap:12px;align-items:baseline;color:var(--ink)}
+.tg{flex:none;width:112px;font:19px var(--hud);text-align:center;border:1px solid;padding:0 4px}
+.tg.n{color:#7dffa7;border-color:#2f6b45}.tg.m{color:var(--p2);border-color:var(--p3)}.tg.a{color:#ffcf6e;border-color:#6b5320}.tg.r{color:#ff8d9b;border-color:#6b2a33}
+.ent.old{display:none}.log.all .ent.old{display:block}
+.more{display:block;width:100%;padding:14px;background:var(--bg2);border:0;border-top:1px solid var(--line);color:var(--p2);font:22px var(--hud);cursor:pointer}
+.more:hover{background:var(--bg3)}
+@media(max-width:560px){.ent li{flex-direction:column;gap:2px}.ent time{margin-left:0;width:100%}}
+</style>
+<section class="sec" id="novidades"><div class="w">
+ <div class="sh rv"><span class="hud">// PATCH NOTES</span><h2>Novidades</h2><p>Tudo o que entrou, mudou ou foi arrumado no site e nos jogos, da versão mais nova pra mais antiga.</p></div>
+ <div class="log rv" id="log"><div class="bar"><i></i><i></i><i></i><span>atualizacoes.log</span></div><div id="ents"></div></div>
+</div></section>
+<footer><div class="w">
+ <div class="cont hud" id="cont">CONTINUE? <b id="cd">9</b></div>
+ <p id="fmsg">Valeu por passar aqui. Volta quando quiser mais uma partida.</p>
+ <a class="btn g" href="#topo">▲ Voltar ao início</a>
+ <small>VORTEX GAMES · FEITO COM MUITO CAFÉ E IDEIAS MALUCAS</small>
+</div></footer>
+
+<!-- jogo aberto -->
 <style>
 #ov{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column}
 #ov.on{display:flex}
 #ov .hd{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg2);border-bottom:1px solid var(--line)}
-#ov .hd h3{font-size:20px;margin-right:auto}
-#ov iframe{flex:1;border:0;width:100%;background:#000}
-#ov .hd .btn{min-height:40px;padding:0 14px}
+#ov .hd h3{font-size:18px;margin-right:auto}
+#ov .hd .btn{min-height:40px;padding:0 16px}
+#ov .bx{flex:1;position:relative}
+#ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#ld{position:absolute;inset:0;z-index:2;background:#000;display:grid;place-items:center;text-align:center;font:28px var(--hud);color:#7dffa7}
+#ld .pb{width:min(320px,70vw);height:16px;border:2px solid #7dffa7;margin:14px auto 0;padding:2px}
+#ld .pb i{display:block;height:100%;width:0;background:#7dffa7}
 #ov .nt{font-size:13px;color:var(--mut);padding:6px 12px;background:var(--bg2)}
 </style>
+
+<style>
+#pad{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#ov.pad #pad{display:block}
+#pad .cl{position:absolute;bottom:14px;display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+#pad .lf{left:14px}#pad .rt{right:14px;flex-direction:row-reverse}
+#pad .st{pointer-events:auto;touch-action:none;width:130px;height:130px;border-radius:50%;background:rgba(28,24,36,.45);border:2px solid rgba(196,181,253,.45);position:relative}
+#pad .st.dp{border-radius:22px}
+#pad .st b{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(139,92,246,.75);border:2px solid #c4b5fd;transition:transform .05s}
+#pad .st.dp b{border-radius:12px}
+#pad .st small{position:absolute;left:0;right:0;top:-24px;text-align:center;font:18px var(--hud);color:rgba(238,234,245,.75)}
+#pad .bt{display:grid;gap:8px;pointer-events:none}
+#pad .bt button{pointer-events:auto;touch-action:none;min-width:58px;height:50px;padding:0 10px;border-radius:12px;border:2px solid rgba(196,181,253,.55);background:rgba(28,24,36,.55);color:#fff;font:20px var(--hud);letter-spacing:.04em}
+#pad .bt button.big{width:66px;height:66px;padding:0;border-radius:50%;background:rgba(139,92,246,.7);font-size:22px}
+#pad .bt button.on{background:#8b5cf6;transform:scale(.94)}
+#pad .tp{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}
+#pad .tp button{pointer-events:auto;touch-action:none;height:38px;padding:0 12px;border-radius:10px;border:2px solid rgba(196,181,253,.4);background:rgba(28,24,36,.55);color:#fff;font:18px var(--hud)}
+#pad .tp button.on{background:#8b5cf6}
+#ov .sm{display:none}#tpg{display:none}
+@media(max-width:560px){#ov .lg{display:none}#ov .sm{display:inline}#ov .hd{gap:6px}#ov .hd h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ov .hd .btn{min-width:44px;padding:0 10px}}#ov.hasPad #tpg{display:inline-flex}
+#rot{display:none;position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;background:rgba(9,8,12,.92);border:2px solid var(--p);padding:14px 18px;text-align:center;font:22px var(--hud);color:var(--p2);pointer-events:auto}
+@media (orientation:portrait){#ov.hasPad #rot.show{display:block}}
+@media (pointer:coarse){#ov .nt{display:none}#ov .hd .btn{padding:0 12px;font-size:14px}}
+</style>
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt">
- <div class="hd"><h3 id="ovt"></h3><button class="btn g" id="fs" type="button">Tela cheia</button><button class="btn" id="cl" type="button">Fechar</button></div>
- <iframe id="fr" title="Jogo" allow="fullscreen; autoplay; gamepad"></iframe>
- <div class="nt" id="ovn"></div>
+ <div class="hd"><h3 id="ovt"></h3><button class="btn g" id="tpg" type="button" aria-pressed="true" aria-label="Mostrar ou esconder controles"><span class="lg">Controles</span><span class="sm">🎮</span></button><button class="btn g" id="fs" type="button" aria-label="Tela cheia"><span class="lg">Tela cheia</span><span class="sm">⛶</span></button><button class="btn" id="cl" type="button">Fechar</button></div>
+ <div class="bx"><div id="ld"><div><span id="ldt">INSERINDO CARTUCHO…</span><div class="pb"><i id="ldb"></i></div></div></div><iframe id="fr" title="Jogo" allow="fullscreen; autoplay; gamepad"></iframe><div id="pad" aria-hidden="true"></div><div id="rot">Vire o celular de lado<br>pra jogar melhor<br><small>(toque pra fechar)</small></div></div>
+ <div class="nt">Dica: clique dentro do jogo se o teclado não responder.</div>
 </div>
 
 <script>
 {
-const G=[
- {id:'abyssal',t:'Abyssal',g:['RPG','Pixel art'],src:'games/abyssal.html',d:'RPG de captura de criaturas marinhas. Explore 8 regiões do fundo do mar, monte seu time entre 79 espécies, enfrente os guardiões dos santuários e descubra o que vive no abismo.',c:'<b>Setas</b> andar · <b>Z</b> confirmar · <b>X</b> voltar/menu · <b>Shift</b> correr'},
- {id:'spellbound',t:'Spellbound',g:['Roguelike','Pixel art'],src:'games/spellbound/index.html',d:'Desça pela masmorra da Torre do Mestre como um aprendiz de mago. Junte runas de elementos, descubra combinações no grimório, colete essência e volte mais forte a cada tentativa.',c:'<b>W/S ou setas</b> escolher · <b>Enter/Espaço/clique</b> confirmar'},
- {id:'iron-frontier',t:'Iron Frontier',g:['Corrida','3D'],src:'games/iron-frontier.html',d:'Corrida a cavalo em 3D pelo velho oeste: uma reta de até 3.840 m, do deserto do Arizona até Nova York, passando por 8 áreas com clima e obstáculos próprios. Tem Stands com poderes, roleta, campanha, eliminação e bomba-relógio.',c:'<b>A/D</b> desviar · <b>W</b> correr · <b>Espaço</b> pular · <b>E</b> Stand · <b>Q</b> item'},
- {id:'lumi',t:'LUMI',g:['Puzzle','Atmosfera'],src:'games/lumi/index.html',d:'Uma pequena luz perdida na floresta à noite. Guie a LUMI fase a fase e acenda as 30 lanternas, numa aventura calma e bonita.',c:'<b>Mouse</b> guiar a luz · clique nos botões do menu'}
-];
-const T=[['afinacao','Afinação','Semana 1, música 1'],['riff-rival','Riff Rival','Semana 1, música 2'],['distorcao','Distorção','Semana 1, música 3'],['bis','Bis','Bônus'],['microfonia','Microfonia','Bônus']];
 const $=i=>document.getElementById(i);
-{const m=location.hostname.match(/^([^.]+)\.github\.io$/),r=location.pathname.split('/').filter(Boolean)[0];const dl=$('dl');if(m&&dl)dl.href='https://github.com/'+m[1]+'/'+(r||m[1]+'.github.io')+'/releases/latest/download/VS_Levi.zip';}
-$('mos').innerHTML=['abyssal','spellbound','iron-frontier','lumi'].map(n=>`<img src="img/${n}.jpg" alt="">`).join('');
-let tag='Todos';
-const tags=['Todos',...new Set(G.flatMap(x=>x.g))];
-function drawF(){$('filt').innerHTML=tags.map(x=>`<button type="button" aria-pressed="${x===tag}">${x}</button>`).join('')}
-function drawG(){$('grid').innerHTML=G.filter(x=>tag==='Todos'||x.g.includes(tag)).map(x=>`<article class="card">
- <button class="cv" type="button" data-p="${x.id}" aria-label="Jogar ${x.t}"><img src="img/${x.id}.jpg" alt="Tela inicial de ${x.t}" loading="lazy"><span class="pl">▶ Jogar</span></button>
- <div class="bd"><div class="tg">${x.g.map(y=>`<span>${y}</span>`).join('')}</div><h3>${x.t}</h3><p>${x.d}</p>
- <div class="bt"><button class="btn" type="button" data-p="${x.id}">Jogar</button></div>
- <div class="ct">${x.c}</div></div></article>`).join('')}
-drawF();drawG();
-$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.textContent;drawF();drawG()});
-const ov=$('ov'),fr=$('fr');let last=null;
-function play(id){const x=G.find(g=>g.id===id);if(!x)return;last=document.activeElement;$('ovt').textContent=x.t;$('ovn').textContent=x.n||'Dica: clique dentro do jogo se o teclado não responder.';fr.src=x.src;ov.classList.add('on');document.body.style.overflow='hidden';pauseAll();fr.onload=()=>{try{fr.focus();fr.contentWindow.focus()}catch(e){}};$('cl').focus()}
-function close(){fr.src='about:blank';ov.classList.remove('on');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});last&&last.focus()}
-$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)play(b.dataset.p)});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=[
+ {id:'abyssal',t:'Abyssal',k:'RPG · pixel art',c:'#0f6c8c',src:'games/abyssal.html',d:'RPG de captura de criaturas marinhas: 8 regiões do fundo do mar, 79 espécies e os guardiões dos santuários.',ct:'SETAS andar · Z ok · X menu · SHIFT correr',pad:{l:{t:'dp',k:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']},b:[['A','KeyZ',1],['B','KeyX',1],['CORRER','ShiftLeft']],top:[['START','Enter']]}},
+ {id:'spellbound',t:'Spellbound',k:'roguelike · pixel art',c:'#6a3fc4',src:'games/spellbound/index.html',d:'Desça a masmorra da Torre do Mestre, junte runas de elementos e descubra combinações no grimório.',ct:'W/S escolher · ENTER confirmar',pad:{l:{t:'st',n:'mover',k:['KeyW','KeyD','KeyS','KeyA']},r:{t:'st',n:'mirar',k:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']},b:[['DASH','Space',1],['Q','KeyQ'],['E','KeyE'],['F','KeyF']],top:[['OK','Enter'],['VOLTAR','KeyX'],['MAPA','Tab'],['❚❚','Escape']]}},
+ {id:'iron-frontier',t:'Iron Frontier',k:'corrida · 3D',c:'#a8562b',src:'games/iron-frontier.html',d:'Corrida a cavalo pelo velho oeste, do Arizona a Nova York, com Stands, campanha e modos malucos.',ct:'A/D desviar · W correr · ESPAÇO pular · E Stand'},
+ {id:'lumi',t:'LUMI',k:'puzzle · atmosfera',c:'#2c4a8a',src:'games/lumi/index.html',d:'Uma pequena luz perdida na floresta à noite. Acenda as 30 lanternas, fase a fase.',ct:'MOUSE ou TOQUE guiar a luz'}
+];
+const T=[['afinacao','Afinação','Semana 1'],['riff-rival','Riff Rival','Semana 1'],['distorcao','Distorção','Semana 1'],['bis','Bis','Bônus'],['microfonia','Microfonia','Bônus']];
+
+// download do GitHub
+{const m=location.hostname.match(/^([^.]+)\.github\.io$/),r=location.pathname.split('/').filter(Boolean)[0];if(m)$('dl').href='https://github.com/'+m[1]+'/'+(r||m[1]+'.github.io')+'/releases/latest/download/VS_Levi.zip'}
+
+// monitor em modo demonstração
+$('scr').insertAdjacentHTML('afterbegin',G.map((g,i)=>`<img src="img/${g.id}.jpg" alt="Tela de ${g.t}"${i?'':' class="on"'}>`).join(''));
+$('chs').innerHTML=G.map((g,i)=>`<button type="button" aria-label="Canal ${i+1}: ${g.t}" aria-pressed="${!i}">${i+1}</button>`).join('');
+let ch=0,tm;const imgs=[...$('scr').querySelectorAll('img')],cbs=[...$('chs').children];
+function tune(n){ch=(n+G.length)%G.length;imgs.forEach((im,i)=>im.classList.toggle('on',i===ch));cbs.forEach((b,i)=>b.setAttribute('aria-pressed',i===ch));
+ $('osd').textContent='CH 0'+(ch+1)+' · '+G[ch].t.toUpperCase();const s=$('scr');s.classList.remove('sw');void s.offsetWidth;s.classList.add('sw')}
+const auto=()=>{clearInterval(tm);if(!rm)tm=setInterval(()=>tune(ch+1),3200)};
+$('chs').addEventListener('click',e=>{const i=cbs.indexOf(e.target);if(i>=0){tune(i);auto()}});
+$('scr').addEventListener('click',()=>play(G[ch].id));$('scr').style.cursor='pointer';
+tune(0);auto();
+
+// cartuchos
+$('shelf').innerHTML=G.map(g=>`<article class="cart rv"><div class="body"><div class="lab" style="--c:${g.c}"><img src="img/${g.id}.jpg" alt="Tela de ${g.t}" loading="lazy"><h3>${g.t}</h3><small>${g.k}</small></div>
+ <p>${g.d}</p><div class="ctl">${g.ct}</div><button class="btn" type="button" data-p="${g.id}">▶ Jogar</button></div><div class="pins"></div></article>`).join('');
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)play(b.dataset.p)});
+if(!rm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.cart').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*10}deg) translateY(-6px)`;c.querySelector('.lab').style.setProperty('--sx',(x*100)+'%')});
+ c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+// abrir jogo
+const ov=$('ov'),fr=$('fr');let last=null,lt=null;
+function play(id){const g=G.find(x=>x.id===id);if(!g)return;last=document.activeElement;$('ovt').textContent=g.t;ov.classList.add('on');document.body.style.overflow='hidden';
+ au.pause();$('ld').style.display='grid';$('ldb').style.width='0';$('ldt').textContent='INSERINDO CARTUCHO…';fr.src='about:blank';
+ let p=0;clearInterval(lt);lt=setInterval(()=>{p+=rm?100:12+Math.random()*14;$('ldb').style.width=Math.min(p,100)+'%';
+  if(p>=100){clearInterval(lt);$('ldt').textContent='PRONTO!';fr.src=g.src;setTimeout(()=>{$('ld').style.display='none';try{fr.focus()}catch(e){}},rm?0:250)}},90);
+ buildPad(g);$('cl').focus()}
+function close(){releaseAll();ov.classList.remove('pad','hasPad');clearInterval(lt);fr.src='about:blank';ov.classList.remove('on');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});last&&last.focus()}
 $('cl').addEventListener('click',close);
-$('fs').addEventListener('click',()=>{const p=fr.requestFullscreen?fr.requestFullscreen():null;p&&p.catch(()=>{$('fs').textContent='Tela cheia indisponível'})});
+$('fs').addEventListener('click',()=>{const b=ov.querySelector('.bx');const p=b.requestFullscreen?b.requestFullscreen():null;p&&p.catch(()=>{$('fs').disabled=true;$('fs').title='Tela cheia indisponível neste aparelho'})});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')&&!document.fullscreenElement)close()});
-// músicas
-const ic={p:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
-$('trk').innerHTML=T.map(([f,n,s],i)=>`<div class="tr" data-i="${i}"><button type="button" aria-label="Tocar ${n}">${ic.p}</button><div class="n">${n}<small>${s}</small></div><span class="t" id="t${i}">--:--</span><div class="bar" id="b${i}"><i></i></div></div>`).join('');
+
+
+// controles de toque (celular/tablet)
+const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+const KN={Space:' ',Enter:'Enter',Escape:'Escape',Tab:'Tab',ShiftLeft:'Shift',ArrowUp:'ArrowUp',ArrowDown:'ArrowDown',ArrowLeft:'ArrowLeft',ArrowRight:'ArrowRight'};
+const held=new Set();
+function key(code,down){const w=fr.contentWindow;if(!w||!w.document)return;if(down===held.has(code))return;down?held.add(code):held.delete(code);
+ const k=KN[code]||code.replace(/^Key/,'').toLowerCase();try{w.document.dispatchEvent(new w.KeyboardEvent(down?'keydown':'keyup',{code,key:k,bubbles:true,cancelable:true}))}catch(e){}}
+function releaseAll(){[...held].forEach(c=>key(c,false))}
+function stick(el,cfg){const knob=el.querySelector('b');let id=null;
+ const set=(dx,dy)=>{const r=el.clientWidth/2,m=Math.hypot(dx,dy),lim=r-28,f=m>lim?lim/m:1;knob.style.transform=`translate(${dx*f}px,${dy*f}px)`;
+  let on=[false,false,false,false];if(m>r*.3){if(cfg.t==='dp'){if(Math.abs(dx)>Math.abs(dy))on[dx>0?1:3]=true;else on[dy>0?2:0]=true}
+   else{const a=Math.atan2(dy,dx);const c=Math.cos(a),s=Math.sin(a);on=[s<-.38,c>.38,s>.38,c<-.38]}}
+  cfg.k.forEach((c,i)=>key(c,on[i]))};
+ const pos=e=>{const b=el.getBoundingClientRect();set(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;el.setPointerCapture(id);pos(e)});
+ el.addEventListener('pointermove',e=>{if(e.pointerId===id)pos(e)});
+ const up=e=>{if(e.pointerId!==id)return;id=null;knob.style.transform='';cfg.k.forEach(c=>key(c,false))};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+function btn(b,code){const dn=e=>{e.preventDefault();b.classList.add('on');key(code,true)},up=()=>{b.classList.remove('on');key(code,false)};
+ b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.addEventListener('contextmenu',e=>e.preventDefault())}
+function buildPad(g){const P=$('pad');P.innerHTML='';ov.classList.remove('pad','hasPad');releaseAll();if(!touch||!g.pad)return;
+ const c=g.pad,mk=(s,n)=>`<div class="st${s.t==='dp'?' dp':''}" data-s="${n}">${s.n?`<small>${s.n}</small>`:''}<b></b></div>`;
+ P.innerHTML=`<div class="tp">${(c.top||[]).map(([t,k])=>`<button type="button" data-k="${k}">${t}</button>`).join('')}</div>
+  <div class="cl lf">${mk(c.l,'l')}</div><div class="cl rt">${c.r?mk(c.r,'r'):''}<div class="bt" style="grid-template-columns:repeat(${c.r?2:1},auto)">${c.b.map(([t,k,big])=>`<button type="button" class="${big?'big':''}" data-k="${k}">${t}</button>`).join('')}</div></div>`;
+ stick(P.querySelector('[data-s=l]'),c.l);if(c.r)stick(P.querySelector('[data-s=r]'),c.r);
+ P.querySelectorAll('button[data-k]').forEach(b=>btn(b,b.dataset.k));
+ ov.classList.add('pad','hasPad');$('tpg').setAttribute('aria-pressed','true');$('rot').classList.add('show')}
+$('tpg').addEventListener('click',()=>{const on=ov.classList.toggle('pad');$('tpg').setAttribute('aria-pressed',on);if(!on)releaseAll()});
+$('rot').addEventListener('click',()=>$('rot').classList.remove('show'));
+addEventListener('orientationchange',()=>$('rot').classList.remove('show'));
+fr.addEventListener('load',releaseAll);
+
+
+// novidades: pra adicionar, coloque um bloco novo no começo da lista
+// tipos: n = NOVO, m = MELHORADO, a = ARRUMADO, r = REMOVIDO
+const N=[
+ {v:'v2.2',d:'2026-12-20',t:'Agora é Vortex Games',i:[
+  ['m','O site mudou de nome: IJS Games agora é Vortex Games, com logo novo em espiral e endereço novo.']]},
+ {v:'v2.1',d:'2026-12-20',t:'Jogando no celular',i:[
+  ['n','Controles na tela pra Abyssal e Spellbound quando você abre pelo celular ou tablet (dá pra esconder no botão Controles).'],
+  ['n','LUMI agora dá pra jogar arrastando o dedo.'],
+  ['n','Prévia com imagem quando o link é mandado no WhatsApp ou no Discord, e ícone novo na aba do navegador.'],
+  ['n','Esta página de novidades.']]},
+ {v:'v2.0',d:'2026-12-19',t:'Visual de fliperama',i:[
+  ['m','Site todo refeito: monitor de TV em modo demonstração, jogos em forma de cartucho e tela de "inserindo cartucho".'],
+  ['m','VS Levi virou um toca-discos: o disco sai da capa e gira enquanto a música toca.'],
+  ['n','Rodapé com "CONTINUE?" em contagem regressiva.']]},
+ {v:'v1.1',d:'2026-12',t:'Animações',i:[
+  ['n','Título se escrevendo sozinho ao abrir o site e seções aparecendo ao rolar a página.'],
+  ['r','Hardwired e Órbita saíram do site.'],
+  ['a','Download do VS Levi passou a vir direto do GitHub.']]},
+ {v:'v1.0',d:'2026-12',t:'Site no ar',i:[
+  ['n','Abyssal, Spellbound, Iron Frontier e LUMI jogáveis no navegador.'],
+  ['n','Mod VS Levi pra baixar, com as 5 músicas pra ouvir no site.'],
+  ['n','Página do JoJo Battlegrounds no Roblox.']]}
+];
+const TG={n:'NOVO',m:'MELHORADO',a:'ARRUMADO',r:'REMOVIDO'},MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fd=d=>{const p=d.split('-');return p.length===3?`${+p[2]} ${MES[p[1]-1]} ${p[0]}`:`${MES[p[1]-1]} ${p[0]}`};
+let seen=null;try{seen=localStorage.getItem('ijs-nv')}catch(e){}
+$('ents').innerHTML=N.map((e,j)=>`<article class="ent${j>1?' old':''}"><header><span class="v">${e.v}</span><h3>${e.t}</h3>${!j&&seen!==e.v?'<span class="nw">NOVO!</span>':''}<time datetime="${e.d}">${fd(e.d)}</time></header>
+ <ul>${e.i.map(([t,x])=>`<li><span class="tg ${t}">${TG[t]}</span><span>${x}</span></li>`).join('')}</ul></article>`).join('');
+if(N.length>2){$('log').insertAdjacentHTML('beforeend','<button class="more" type="button" aria-expanded="false">▼ ver versões antigas</button>');
+ const mb=$('log').querySelector('.more');mb.addEventListener('click',()=>{const o=$('log').classList.toggle('all');mb.setAttribute('aria-expanded',o);mb.textContent=o?'▲ esconder versões antigas':'▼ ver versões antigas'})}
+if(seen!==N[0].v){$('nvl').classList.add('new');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){try{localStorage.setItem('ijs-nv',N[0].v)}catch(e){}$('nvl').classList.remove('new');o.disconnect()}},{threshold:.4}).observe($('log'))}
+
+// toca-discos
+$('trk').innerHTML=T.map(([f,n,s],i)=>`<div class="tr" data-i="${i}" role="button" tabindex="0" aria-label="Tocar ${n}"><span class="no">0${i+1}</span><div class="n">${n}<small>${s}</small></div><span class="t" id="t${i}">▶</span><div class="bar" id="b${i}"><i></i></div></div>`).join('');
 const au=new Audio();au.preload='none';let cur=-1;
 const fm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'--:--';
-function pauseAll(){au.pause();upd()}
-function upd(){document.querySelectorAll('.tr').forEach((r,i)=>{const on=i===cur;r.classList.toggle('on',on);const b=r.querySelector('button');const pl=on&&!au.paused;b.innerHTML=pl?ic.s:ic.p;b.setAttribute('aria-label',(pl?'Pausar ':'Tocar ')+T[i][1])})}
-$('trk').addEventListener('click',e=>{const r=e.target.closest('.tr');if(!r)return;const i=+r.dataset.i;
- if(e.target.closest('.bar')){if(i===cur&&au.duration){const bb=e.target.closest('.bar').getBoundingClientRect();au.currentTime=(e.clientX-bb.left)/bb.width*au.duration}return}
- if(!e.target.closest('button'))return;
- if(i===cur){au.paused?au.play().catch(()=>{}):au.pause()}else{cur=i;au.src='audio/'+T[i][0]+'.mp3';au.play().catch(()=>{})}upd()});
+function upd(){const pl=!au.paused;$('deck').classList.toggle('play',pl);document.querySelectorAll('.tr').forEach((r,i)=>{r.classList.toggle('on',i===cur);if(i!==cur)$('t'+i).textContent='▶'});if(cur>=0&&au.paused)$('t'+cur).textContent='❚❚ pausado'}
+function pick(i){if(i===cur){au.paused?au.play().catch(()=>{}):au.pause()}else{cur=i;au.src='audio/'+T[i][0]+'.mp3';au.play().catch(()=>{})}upd()}
+$('trk').addEventListener('click',e=>{const r=e.target.closest('.tr');if(!r)return;const i=+r.dataset.i;const bar=e.target.closest('.bar');
+ if(bar){if(i===cur&&au.duration){const bb=bar.getBoundingClientRect();au.currentTime=(e.clientX-bb.left)/bb.width*au.duration}return}pick(i)});
+$('trk').addEventListener('keydown',e=>{const r=e.target.closest('.tr');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+r.dataset.i)}});
 au.addEventListener('timeupdate',()=>{if(cur<0)return;$('t'+cur).textContent=fm(au.currentTime)+' / '+fm(au.duration);$('b'+cur).firstChild.style.width=(au.currentTime/(au.duration||1)*100)+'%'});
-au.addEventListener('ended',()=>{if(cur<T.length-1){cur++;au.src='audio/'+T[cur][0]+'.mp3';au.play().catch(()=>{})}upd()});
+au.addEventListener('ended',()=>{if(cur<T.length-1)pick(cur+1);else{cur=-1;upd()}});
 au.addEventListener('play',upd);au.addEventListener('pause',upd);
-}
-</script>
-<script>
-// animações: título se escrevendo + elementos surgindo
-{
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const h=document.querySelector('.hero h1');
-const after=[...document.querySelectorAll('.hero p,.hero .bt,.hero .stats')];
-const mos=[...document.querySelectorAll('#mos img')];
-if(!rm&&h){
- const segs=[...h.childNodes].map(n=>({t:n.textContent,b:n.nodeType===1}));
- h.style.minHeight=h.offsetHeight+'px';h.setAttribute('aria-label',h.textContent);h.textContent='';
+
+// título se escrevendo
+const h=$('tt');
+if(!rm&&h){const segs=[...h.childNodes].map(n=>({t:n.textContent,b:n.nodeType===1}));h.style.minHeight=h.offsetHeight+'px';h.setAttribute('aria-label',h.textContent);h.textContent='';
  const out=document.createElement('span');out.setAttribute('aria-hidden','true');const c=document.createElement('span');c.className='tw-c';h.append(out,c);
- after.forEach(e=>e.classList.add('rv'));mos.forEach(e=>e.classList.add('fd'));
- mos.forEach((e,i)=>setTimeout(()=>e.classList.add('in'),250+i*160));
- let si=0,ci=0,cur=null;
- const step=()=>{
-  if(si>=segs.length){after.forEach((e,i)=>setTimeout(()=>e.classList.add('in'),180*i));setTimeout(()=>c.remove(),2600);return}
-  const s=segs[si];if(ci===0){cur=s.b?document.createElement('b'):document.createTextNode('');out.append(cur)}
-  ci++;cur.textContent=s.t.slice(0,ci);const ch=s.t[ci-1];if(ci>=s.t.length){si++;ci=0}
-  setTimeout(step,ch===','?260:ch===' '?45:50+Math.random()*45)};
- setTimeout(step,350);
-}
-if(!rm&&'IntersectionObserver' in window){
- const els=[...document.querySelectorAll('section .sh,#grid .card,.lev .ban,.lev .inf,.tr,.rb .box,footer .w')];
- els.forEach(e=>e.classList.add('rv'));
- [...document.querySelectorAll('#grid .card')].forEach((e,i)=>e.style.transitionDelay=(i%3)*110+'ms');
- document.querySelectorAll('.tr').forEach((e,i)=>e.style.transitionDelay=i*80+'ms');
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
- els.forEach(e=>io.observe(e));
-}
+ let si=0,ci=0,el=null;const step=()=>{if(si>=segs.length){setTimeout(()=>c.remove(),2600);return}const s=segs[si];if(!ci){el=s.b?document.createElement('b'):document.createTextNode('');out.append(el)}
+  ci++;el.textContent=s.t.slice(0,ci);const k=s.t[ci-1];if(ci>=s.t.length){si++;ci=0}setTimeout(step,k===','?260:k===' '?45:50+Math.random()*45)};setTimeout(step,350)}
+
+// aparecer ao rolar
+const io='IntersectionObserver' in window&&!rm?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((e,i)=>{if(io){if(e.classList.contains('cart'))e.style.transitionDelay=(i%4)*90+'ms';io.observe(e)}else e.classList.add('in')});
+
+// CONTINUE? contagem
+{let n=9,t=null;const go=()=>{if(t)return;t=setInterval(()=>{n--;if(n<0){clearInterval(t);$('cont').innerHTML='OBRIGADO POR <b>JOGAR</b>';return}$('cd').textContent=n},700)};
+ if(io&&!rm){const fo=new IntersectionObserver(es=>{if(es[0].isIntersecting){go();fo.disconnect()}},{threshold:.6});fo.observe($('cont'))}}
 }
 </script>
 </body>
