@@ -380,10 +380,13 @@ const G=[
  {id:'abyssal',t:'Abyssal',k:'RPG · pixel art',c:'#0f6c8c',src:'games/abyssal.html',d:'RPG de captura de criaturas marinhas: 8 regiões do fundo do mar, 79 espécies e os guardiões dos santuários.',ct:'SETAS andar · Z ok · X menu · SHIFT correr',pad:{l:{t:'dp',k:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']},b:[['A','KeyZ',1],['B','KeyX',1],['CORRER','ShiftLeft']],top:[['START','Enter']]}},
  {id:'spellbound',t:'Spellbound',k:'roguelike · pixel art',c:'#6a3fc4',src:'games/spellbound/index.html',d:'Desça a masmorra da Torre do Mestre, junte runas de elementos e descubra combinações no grimório.',ct:'W/S escolher · ENTER confirmar',pad:{l:{t:'st',n:'mover',k:['KeyW','KeyD','KeyS','KeyA']},r:{t:'st',n:'mirar',k:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft']},b:[['DASH','Space',1],['Q','KeyQ'],['E','KeyE'],['F','KeyF']],top:[['OK','Enter'],['VOLTAR','KeyX'],['MAPA','Tab'],['❚❚','Escape']]}},
  {id:'iron-frontier',t:'Iron Frontier',k:'corrida · 3D',c:'#a8562b',src:'games/iron-frontier.html',d:'Corrida a cavalo pelo velho oeste, do Arizona a Nova York, com Stands, campanha e modos malucos.',ct:'A/D desviar · W correr · ESPAÇO pular · E Stand'},
+ {id:'kindle',t:'KINDLE',k:'clicker · exclusivo do app',c:'#e0582b',src:'games/kindle.html',app:true,d:'Clique pra alimentar uma chama que vira fogueira, forja, vulcão, sol e o próprio vórtice. Compre construções, pegue faíscas douradas e renasça como fênix.',ct:'CLIQUE na chama · compre na loja'},
  {id:'rumble',t:'VORTEX RUMBLE',k:'multiplayer · online',c:'#7b3fe0',src:'games/rumble.html',d:'De 2 a 4 chamas numa arena em cima do vórtice: empurre os outros pra fora com dash. Online entre PC e celular, no mesmo aparelho ou contra bots.',ct:'WASD/setas mover · ESPAÇO dash'},
  {id:'ember',t:'EMBER',k:'plataforma · pixel art',c:'#b4451f',src:'games/ember.html',d:'Uma chama pequena escalando 24 salas difíceis por forja, mina de cristal e a fenda do vórtice. Morreu? Tenta de novo na hora.',ct:'SETAS andar · Z pular · X dash'},
  {id:'lumi',t:'LUMI',k:'puzzle · atmosfera',c:'#2c4a8a',src:'games/lumi/index.html',d:'Uma pequena luz perdida na floresta à noite. Acenda as 30 lanternas, fase a fase.',ct:'MOUSE ou TOQUE guiar a luz'}
 ];
+if(location.protocol!=='app:')for(let k=G.length-1;k>=0;k--)if(G[k].app)G.splice(k,1);
+{const sc=document.querySelector('.score div');if(sc&&sc.firstChild)sc.firstChild.textContent=String(G.length).padStart(2,'0')}
 const T=[['afinacao','Afinação','Semana 1'],['riff-rival','Riff Rival','Semana 1'],['distorcao','Distorção','Semana 1'],['bis','Bis','Bônus'],['microfonia','Microfonia','Bônus']];
 
 // download do GitHub
@@ -617,7 +620,7 @@ const LSg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSs=(k,v
 function markOpen(id){const o=JSON.parse(LSg('vortex-opened')||'[]');if(!o.includes(id)){o.push(id);LSs('vortex-opened',JSON.stringify(o))}setTimeout(checkAch,500)}
 const ACH=[
  ['ficha','🪙','Primeira ficha','Abriu um jogo',s=>s.opened.length>=1,5],
- ['cartuchos','🎮','Colecionador','Abriu os 6 jogos',s=>G.every(g=>s.opened.includes(g.id)),20],
+ ['cartuchos','🎮','Colecionador','Abriu todos os jogos',s=>G.every(g=>s.opened.includes(g.id)),20],
  ['levi','🎸','Fã do Levi','Ouviu as 5 músicas do VS Levi',s=>s.levi.length>=5,15],
  ['konami','⭐','Código secreto','Ativou o modo lenda',s=>!!LSg('vortex-konami'),15],
  ['snake','🐍','Cobra criada','Fez 20 pontos no Snake secreto',s=>(+LSg('vortex-snake')||0)>=20,20],
@@ -634,6 +637,7 @@ const ACH=[
  ['if2','🏁','Veterano do oeste','Iron Frontier: correu 20 vezes',s=>s.ir&&s.ir.stats&&s.ir.stats.races>=20,25],
  ['lu1','🏮','Primeira luz','LUMI: acendeu uma lanterna',s=>s.lu&&Object.keys(s.lu.done||{}).length>=1,5],
  ['lu2','🌲','Floresta acesa','LUMI: viu o final',s=>s.lu&&s.lu.ending,40],
+ ['ki1','☀️','Acendeu um sol','KINDLE: chegou na forma Estrela',s=>{try{const k=JSON.parse(LSg('kindle-save-v1')||'null');return k&&k.all>=1e12}catch(e){return false}},25],
  ['ru1','💨','Empurrão','VORTEX RUMBLE: jogou 10 chamas pra fora',s=>s.ru&&s.ru.knocks>=10,15],
  ['ru2','🏆','Rei da arena','VORTEX RUMBLE: venceu uma partida',s=>s.ru&&s.ru.wins>=1,20],
  ['ru3','🌐','Campeão online','VORTEX RUMBLE: venceu uma partida online',s=>s.ru&&s.ru.onlineWins>=1,30]];
