@@ -1,11 +1,11 @@
 // Vortex Games: funciona offline depois da primeira visita.
 // Páginas: busca a versão nova primeiro (cai no cache sem internet). Resto: cache primeiro, atualizando por trás.
-const V = 'vortex-v2';
+const V = 'vortex-v4';
 const CORE = [
-  './', 'index.html', 'manifest.webmanifest', '404.html',
+  './', 'index.html', 'conta.js', 'manifest.webmanifest', '404.html',
   'img/favicon.ico', 'img/favicon-32.png', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png',
   'img/abyssal.webp', 'img/spellbound.webp', 'img/iron-frontier.webp', 'img/lumi.webp', 'img/ember.webp', 'img/vs-levi.webp',
-  'games/abyssal.html', 'games/ember.html', 'games/rumble.html', 'img/rumble.webp', 'games/spellbound/index.html',
+  'games/abyssal.html', 'games/drizzle.html', 'img/drizzle.webp', 'games/ember.html', 'games/rumble.html', 'img/rumble.webp', 'games/spellbound/index.html',
   'games/lumi/index.html', 'games/lumi/js/audio.js', 'games/lumi/js/engine.js', 'games/lumi/js/game.js', 'games/lumi/js/levels.js',
   'games/lumi/fonts/title.woff2', 'games/lumi/fonts/ui.woff2', 'games/lumi/fonts/ui-bold.woff2'
 ];
